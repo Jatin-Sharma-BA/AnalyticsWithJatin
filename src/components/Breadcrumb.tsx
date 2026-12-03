@@ -1,6 +1,7 @@
 import React from 'react';
 import { PageRoute } from '../types';
 import { ChevronRight, Home } from 'lucide-react';
+import { AppLink } from './AppLink';
 
 interface BreadcrumbItem {
   label: string;
@@ -18,13 +19,14 @@ export const Breadcrumb: React.FC<BreadcrumbProps> = ({ items, onNavigate }) => 
     <nav aria-label="Breadcrumb" className="py-3 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
       <ol className="flex items-center flex-wrap gap-2 text-xs text-slate-500">
         <li className="flex items-center gap-1.5">
-          <button
-            onClick={() => onNavigate('home')}
+          <AppLink
+            page="home"
+            onNavigate={onNavigate}
             className="flex items-center gap-1 hover:text-[#14243A] transition-colors cursor-pointer text-slate-500 font-medium"
           >
             <Home className="w-3.5 h-3.5 text-slate-400" />
             <span>Home</span>
-          </button>
+          </AppLink>
         </li>
 
         {items.map((item, index) => {
@@ -37,12 +39,14 @@ export const Breadcrumb: React.FC<BreadcrumbProps> = ({ items, onNavigate }) => 
                   {item.label}
                 </span>
               ) : (
-                <button
-                  onClick={() => onNavigate(item.page!, item.slug)}
+                <AppLink
+                  page={item.page}
+                  slug={item.slug}
+                  onNavigate={onNavigate}
                   className="hover:text-[#14243A] transition-colors cursor-pointer text-slate-500 font-medium"
                 >
                   {item.label}
-                </button>
+                </AppLink>
               )}
             </li>
           );

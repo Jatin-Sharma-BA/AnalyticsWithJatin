@@ -7,7 +7,8 @@ export type PageRoute =
   | 'for-growing-businesses'
   | 'portfolio'
   | 'case-study-detail'
-  | 'contact';
+  | 'contact'
+  | 'not-found';
 
 export interface ServiceItem {
   id: string;
@@ -15,7 +16,7 @@ export interface ServiceItem {
   number: string;
   title: string;
   shortTitle: string;
-  category: 'Strategy & Planning' | 'Analytics & Performance' | 'Advisory & Operations';
+  category: 'Strategy & Planning' | 'Analytics & Performance' | 'Advisory & Operations' | 'Growth & Revenue';
   positioning: string;
   tagline: string;
   clientChallenges: string[];
@@ -38,7 +39,7 @@ export interface CaseStudyItem {
   title: string;
   clientOrTopic: string;
   category: 'Analytics Projects' | 'Startup & Business Engagements';
-  projectNature: 'Independent Consulting Engagement' | 'Business Advisory & Research' | 'Commercial Analytics Project' | 'Strategic Research & Market Audit';
+  projectNature: string;
   industry: string;
   summary: string;
   duration?: string;

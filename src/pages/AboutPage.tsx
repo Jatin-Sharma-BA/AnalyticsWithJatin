@@ -2,6 +2,7 @@ import React from 'react';
 import { PageRoute } from '../types';
 import { Breadcrumb } from '../components/Breadcrumb';
 import analyticsBiImage from '../assets/images/analytics_bi_intelligence_1793334167839.jpg';
+import { AppLink } from '../components/AppLink';
 import {
   ShieldCheck,
   Target,
@@ -79,8 +80,12 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
               <div className="rounded-lg overflow-hidden border border-[#E3E8EF] shadow-md bg-white">
                 <img
                   src={analyticsBiImage}
-                  alt="Analytics with Jatin research and executive dashboard modeling"
+                  alt="Analytics with Jatin empirical research and executive dashboard modeling session"
                   referrerPolicy="no-referrer"
+                  loading="lazy"
+                  decoding="async"
+                  width="600"
+                  height="320"
                   className="w-full h-72 sm:h-80 object-cover"
                 />
                 <div className="p-5 border-t border-[#E3E8EF] bg-slate-50">
@@ -301,18 +306,20 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
             We work on both fixed-scope diagnostic sprints and ongoing monthly advisory retainers. Every engagement begins with an introductory scoping session where we review your key business challenges and determine the right service structure.
           </p>
           <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <button
-              onClick={() => onNavigate('contact')}
-              className="px-6 py-3.5 bg-[#1B8A89] hover:bg-[#167271] text-white text-xs sm:text-sm font-semibold uppercase tracking-wider rounded transition-all shadow-md cursor-pointer"
+            <AppLink
+              page="contact"
+              onNavigate={onNavigate}
+              className="px-6 py-3.5 bg-[#1B8A89] hover:bg-[#167271] text-white text-xs sm:text-sm font-semibold uppercase tracking-wider rounded transition-all shadow-md cursor-pointer inline-block"
             >
               Discuss Your Business Needs
-            </button>
-            <button
-              onClick={() => onNavigate('services')}
-              className="px-6 py-3.5 bg-transparent hover:bg-slate-100 text-[#14243A] border border-[#E3E8EF] text-xs sm:text-sm font-semibold uppercase tracking-wider rounded transition-all cursor-pointer"
+            </AppLink>
+            <AppLink
+              page="services"
+              onNavigate={onNavigate}
+              className="px-6 py-3.5 bg-transparent hover:bg-slate-100 text-[#14243A] border border-[#E3E8EF] text-xs sm:text-sm font-semibold uppercase tracking-wider rounded transition-all cursor-pointer inline-block"
             >
               View Service Catalogue
-            </button>
+            </AppLink>
           </div>
         </div>
       </section>

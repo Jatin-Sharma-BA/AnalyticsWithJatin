@@ -2,6 +2,7 @@ import React from 'react';
 import { PageRoute } from '../types';
 import { SERVICES_DATA } from '../data/servicesData';
 import { Mail, Phone, MapPin, Linkedin, ArrowUpRight, ShieldCheck, FileCode2 } from 'lucide-react';
+import { AppLink } from './AppLink';
 
 interface FooterProps {
   onNavigate: (page: PageRoute, slug?: string) => void;
@@ -26,12 +27,13 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenWordPressNotes
             </p>
           </div>
           <div className="flex items-center gap-3 shrink-0">
-            <button
-              onClick={() => onNavigate('contact')}
-              className="px-5 py-2.5 bg-[#1B8A89] hover:bg-[#167271] text-white text-xs font-semibold uppercase tracking-wider rounded transition-all cursor-pointer whitespace-nowrap shadow-sm"
+            <AppLink
+              page="contact"
+              onNavigate={onNavigate}
+              className="px-5 py-2.5 bg-[#1B8A89] hover:bg-[#167271] text-white text-xs font-semibold uppercase tracking-wider rounded transition-all cursor-pointer whitespace-nowrap shadow-sm inline-block"
             >
               Book a Consultation
-            </button>
+            </AppLink>
           </div>
         </div>
       </div>
@@ -79,6 +81,41 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenWordPressNotes
               </div>
             </div>
 
+            {/* BizTattva Community Footnote */}
+            <div className="pt-3 border-t border-[#203B57]/60 space-y-2">
+              <div className="text-[11px] font-bold uppercase tracking-wider text-[#1B8A89]">
+                BizTattva · Educational Community
+              </div>
+              <div className="flex items-center gap-4 text-xs text-slate-400">
+                <a
+                  href="https://www.youtube.com/@biztattvaofficial"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white transition-colors flex items-center gap-1"
+                >
+                  YouTube <ArrowUpRight className="w-3 h-3" />
+                </a>
+                <span>·</span>
+                <a
+                  href="https://www.instagram.com/biztattvaofficial/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white transition-colors flex items-center gap-1"
+                >
+                  Instagram <ArrowUpRight className="w-3 h-3" />
+                </a>
+                <span>·</span>
+                <a
+                  href="https://www.facebook.com/profile.php?id=61595766554674"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white transition-colors flex items-center gap-1"
+                >
+                  Facebook <ArrowUpRight className="w-3 h-3" />
+                </a>
+              </div>
+            </div>
+
             {onOpenWordPressNotes && (
               <div className="pt-3">
                 <button
@@ -99,78 +136,82 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenWordPressNotes
             </h4>
             <ul className="space-y-2.5 text-sm text-slate-400">
               <li>
-                <button onClick={() => onNavigate('home')} className="hover:text-white transition-colors text-left">
+                <AppLink page="home" onNavigate={onNavigate} className="hover:text-white transition-colors text-left inline-block">
                   Home
-                </button>
+                </AppLink>
               </li>
               <li>
-                <button onClick={() => onNavigate('about')} className="hover:text-white transition-colors text-left">
+                <AppLink page="about" onNavigate={onNavigate} className="hover:text-white transition-colors text-left inline-block">
                   About the Consultancy
-                </button>
+                </AppLink>
               </li>
               <li>
-                <button onClick={() => onNavigate('services')} className="hover:text-white transition-colors text-left">
-                  All 10 Services
-                </button>
+                <AppLink page="services" onNavigate={onNavigate} className="hover:text-white transition-colors text-left inline-block">
+                  All 12 Services
+                </AppLink>
               </li>
               <li>
-                <button onClick={() => onNavigate('for-startups')} className="hover:text-white transition-colors text-left">
+                <AppLink page="for-startups" onNavigate={onNavigate} className="hover:text-white transition-colors text-left inline-block">
                   For Startups
-                </button>
+                </AppLink>
               </li>
               <li>
-                <button onClick={() => onNavigate('for-growing-businesses')} className="hover:text-white transition-colors text-left">
+                <AppLink page="for-growing-businesses" onNavigate={onNavigate} className="hover:text-white transition-colors text-left inline-block">
                   For Growing Businesses
-                </button>
+                </AppLink>
               </li>
               <li>
-                <button onClick={() => onNavigate('portfolio')} className="hover:text-white transition-colors text-left">
+                <AppLink page="portfolio" onNavigate={onNavigate} className="hover:text-white transition-colors text-left inline-block">
                   Case Studies & Portfolio
-                </button>
+                </AppLink>
               </li>
               <li>
-                <button onClick={() => onNavigate('contact')} className="hover:text-white transition-colors text-left">
+                <AppLink page="contact" onNavigate={onNavigate} className="hover:text-white transition-colors text-left inline-block">
                   Contact / Work With Us
-                </button>
+                </AppLink>
               </li>
             </ul>
           </div>
 
-          {/* Col 3: Services 01 to 05 */}
+          {/* Col 3: Strategy & Planning Services */}
           <div>
             <h4 className="text-xs uppercase tracking-wider font-semibold text-slate-200 mb-4">
               Strategy & Planning
             </h4>
             <ul className="space-y-2 text-xs text-slate-400">
-              {SERVICES_DATA.slice(0, 5).map((srv) => (
+              {SERVICES_DATA.filter((s) => s.category === 'Strategy & Planning').map((srv) => (
                 <li key={srv.id}>
-                  <button
-                    onClick={() => onNavigate('service-detail', srv.slug)}
+                  <AppLink
+                    page="service-detail"
+                    slug={srv.slug}
+                    onNavigate={onNavigate}
                     className="hover:text-white transition-colors text-left leading-snug py-0.5 block"
                   >
                     <span className="text-[#1B8A89] mr-1.5 font-mono">{srv.number}.</span>
                     {srv.title}
-                  </button>
+                  </AppLink>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Col 4: Services 06 to 10 */}
+          {/* Col 4: Analytics, Operations & Growth */}
           <div>
             <h4 className="text-xs uppercase tracking-wider font-semibold text-slate-200 mb-4">
-              Analytics & Operations
+              Analytics & Growth
             </h4>
             <ul className="space-y-2 text-xs text-slate-400">
-              {SERVICES_DATA.slice(5, 10).map((srv) => (
+              {SERVICES_DATA.filter((s) => s.category !== 'Strategy & Planning').map((srv) => (
                 <li key={srv.id}>
-                  <button
-                    onClick={() => onNavigate('service-detail', srv.slug)}
+                  <AppLink
+                    page="service-detail"
+                    slug={srv.slug}
+                    onNavigate={onNavigate}
                     className="hover:text-white transition-colors text-left leading-snug py-0.5 block"
                   >
                     <span className="text-[#1B8A89] mr-1.5 font-mono">{srv.number}.</span>
                     {srv.title}
-                  </button>
+                  </AppLink>
                 </li>
               ))}
             </ul>

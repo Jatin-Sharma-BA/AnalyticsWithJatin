@@ -3,6 +3,7 @@ import { PageRoute } from '../types';
 import { SERVICES_DATA } from '../data/servicesData';
 import { CASE_STUDIES_DATA } from '../data/caseStudiesData';
 import { Breadcrumb } from '../components/Breadcrumb';
+import { AppLink } from '../components/AppLink';
 import {
   ArrowRight,
   CheckCircle2,
@@ -68,18 +69,21 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ slug, onNa
             </p>
 
             <div className="pt-4 flex flex-wrap items-center gap-4">
-              <button
-                onClick={() => onNavigate('contact', service.title)}
-                className="px-6 py-3 bg-[#1B8A89] hover:bg-[#167271] text-white text-xs sm:text-sm font-semibold uppercase tracking-wider rounded transition-all shadow-md cursor-pointer whitespace-nowrap"
+              <AppLink
+                page="contact"
+                slug={service.title}
+                onNavigate={onNavigate}
+                className="px-6 py-3 bg-[#1B8A89] hover:bg-[#167271] text-white text-xs sm:text-sm font-semibold uppercase tracking-wider rounded transition-all shadow-md cursor-pointer sm:whitespace-nowrap text-center inline-block max-w-full"
               >
                 {service.ctaText}
-              </button>
-              <button
-                onClick={() => onNavigate('services')}
+              </AppLink>
+              <AppLink
+                page="services"
+                onNavigate={onNavigate}
                 className="px-4 py-3 bg-transparent hover:bg-white/10 text-slate-300 hover:text-white border border-[#203B57] text-xs font-semibold uppercase tracking-wider rounded transition-all cursor-pointer flex items-center gap-1.5"
               >
                 <ArrowLeft className="w-3.5 h-3.5" /> All Services
-              </button>
+              </AppLink>
             </div>
           </div>
         </div>
@@ -215,13 +219,15 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ slug, onNa
                           {cs.summary}
                         </p>
                       </div>
-                      <button
-                        onClick={() => onNavigate('case-study-detail', cs.slug)}
+                      <AppLink
+                        page="case-study-detail"
+                        slug={cs.slug}
+                        onNavigate={onNavigate}
                         className="text-xs font-semibold text-[#14243A] hover:text-[#1B8A89] flex items-center gap-1.5 transition-colors cursor-pointer pt-2 border-t border-[#E3E8EF]"
                       >
                         <span>View 13-Point Study</span>
                         <ArrowRight className="w-3.5 h-3.5 text-[#1B8A89]" />
-                      </button>
+                      </AppLink>
                     </div>
                   ))}
                 </div>
@@ -258,12 +264,14 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ slug, onNa
               </div>
 
               <div className="pt-4 border-t border-[#E3E8EF]">
-                <button
-                  onClick={() => onNavigate('contact', service.title)}
-                  className="w-full py-3 bg-[#1B8A89] hover:bg-[#167271] text-white text-xs font-semibold uppercase tracking-wider rounded transition-colors shadow-xs cursor-pointer text-center"
+                <AppLink
+                  page="contact"
+                  slug={service.title}
+                  onNavigate={onNavigate}
+                  className="block w-full py-3 bg-[#1B8A89] hover:bg-[#167271] text-white text-xs font-semibold uppercase tracking-wider rounded transition-colors shadow-xs cursor-pointer text-center"
                 >
                   Book Consultation on This Service
-                </button>
+                </AppLink>
               </div>
 
               <div className="p-3 bg-slate-50 border border-[#E3E8EF] rounded text-[11px] text-slate-500 leading-normal">

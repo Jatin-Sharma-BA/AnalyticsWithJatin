@@ -1,8 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="14" fill="#14243A"/>
-  <rect x="12" y="36" width="8" height="16" rx="2" fill="#203B57"/>
-  <rect x="24" y="26" width="8" height="26" rx="2" fill="#1B8A89"/>
-  <rect x="36" y="16" width="8" height="36" rx="2" fill="#25B2B0"/>
-  <path d="M16 32L28 22L40 12L52 20" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="52" cy="20" r="4" fill="#1B8A89" stroke="#FFFFFF" stroke-width="2"/>
+<svg width="64" height="64" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="fav-bg" x1="0" y1="0" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stopColor="#1E334D" />
+      <stop offset="100%" stopColor="#0D1927" />
+    </linearGradient>
+    <linearGradient id="fav-bar-mid" x1="0" y1="18" x2="0" y2="35" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stopColor="#1B8A89" />
+      <stop offset="100%" stopColor="#125E5D" />
+    </linearGradient>
+    <linearGradient id="fav-bar-high" x1="0" y1="12" x2="0" y2="35" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stopColor="#2DD4BF" />
+      <stop offset="100%" stopColor="#1B8A89" />
+    </linearGradient>
+    <linearGradient id="fav-arrow" x1="9" y1="28" x2="35" y2="8" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stopColor="#1B8A89" />
+      <stop offset="60%" stopColor="#FFFFFF" />
+      <stop offset="100%" stopColor="#2DD4BF" />
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="42" height="42" rx="10" fill="url(#fav-bg)" stroke="#1B8A89" stroke-width="1.25" stroke-opacity="0.5" />
+  <rect x="10.5" y="25" width="5" height="10" rx="1.5" fill="#25476B" />
+  <rect x="18.5" y="18.5" width="5" height="16.5" rx="1.5" fill="url(#fav-bar-mid)" />
+  <rect x="26.5" y="13" width="5" height="22" rx="1.5" fill="url(#fav-bar-high)" />
+  <path d="M 9.5 28.5 L 19 19 L 26.5 22.5 L 34.5 9.5" stroke="url(#fav-arrow)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 29.5 9.5 H 34.5 V 14.5" stroke="#2DD4BF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="34.5" cy="9.5" r="2.2" fill="#FFFFFF" stroke="#1B8A89" stroke-width="1" />
 </svg>

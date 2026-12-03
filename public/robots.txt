@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ais-pre-fyc2akgkn5fvzcducbkqfo-635491149492.asia-southeast1.run.app/sitemap.xml
+Sitemap: https://analyticswithjatin.ai.studio/sitemap.xml

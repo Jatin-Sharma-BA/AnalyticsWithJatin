@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { PageRoute } from '../types';
 import { SERVICES_DATA } from '../data/servicesData';
 import { Breadcrumb } from '../components/Breadcrumb';
+import { AppLink } from '../components/AppLink';
 import {
   ArrowRight,
   CheckCircle2,
@@ -42,7 +43,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate }) => {
               Specialized Consulting Offerings
             </div>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white font-['Manrope'] tracking-tight">
-              The Complete 10-Service Catalogue
+              The Complete 12-Service Catalogue
             </h1>
             <p className="text-base sm:text-lg text-slate-300 leading-relaxed font-normal">
               Structured advisory and analytical support across every critical business stage — from pre-launch idea validation to executive dashboard automation and founder strategic sparring.
@@ -66,7 +67,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate }) => {
                   : 'text-slate-600 hover:bg-slate-100'
               }`}
             >
-              All 10 Services
+              All 12 Services
             </button>
             <button
               onClick={() => setSelectedCategory('Strategy & Planning')}
@@ -76,7 +77,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate }) => {
                   : 'text-slate-600 hover:bg-slate-100'
               }`}
             >
-              Strategy & Planning (01-05)
+              Strategy & Planning (01-05, 11)
             </button>
             <button
               onClick={() => setSelectedCategory('Analytics & Performance')}
@@ -98,10 +99,20 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate }) => {
             >
               Advisory & Operations (08-10)
             </button>
+            <button
+              onClick={() => setSelectedCategory('Growth & Revenue')}
+              className={`px-3 py-1.5 text-xs font-medium rounded transition-colors cursor-pointer shrink-0 ${
+                selectedCategory === 'Growth & Revenue'
+                  ? 'bg-[#14243A] text-white font-semibold'
+                  : 'text-slate-600 hover:bg-slate-100'
+              }`}
+            >
+              Growth & Revenue (12)
+            </button>
           </div>
 
           <div className="text-xs text-slate-500 hidden md:block">
-            Showing <span className="font-semibold text-slate-900">{filteredServices.length}</span> of 10 services
+            Showing <span className="font-semibold text-slate-900">{filteredServices.length}</span> of 12 services
           </div>
         </div>
       </div>
@@ -189,19 +200,23 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate }) => {
                   </div>
 
                   <div className="pt-4 border-t border-[#E3E8EF] space-y-2.5">
-                    <button
-                      onClick={() => onNavigate('service-detail', srv.slug)}
+                    <AppLink
+                      page="service-detail"
+                      slug={srv.slug}
+                      onNavigate={onNavigate}
                       className="w-full py-2.5 px-4 bg-[#14243A] hover:bg-[#203B57] text-white text-xs font-semibold uppercase tracking-wider rounded transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-xs"
                     >
                       <span>View Full Service Scope</span>
                       <ArrowRight className="w-3.5 h-3.5 text-[#1B8A89]" />
-                    </button>
-                    <button
-                      onClick={() => onNavigate('contact', srv.title)}
-                      className="w-full py-2 px-4 bg-transparent hover:bg-slate-200/60 text-[#14243A] text-xs font-medium rounded transition-colors text-center cursor-pointer"
+                    </AppLink>
+                    <AppLink
+                      page="contact"
+                      slug={srv.title}
+                      onNavigate={onNavigate}
+                      className="block w-full py-2 px-4 bg-transparent hover:bg-slate-200/60 text-[#14243A] text-xs font-medium rounded transition-colors text-center cursor-pointer"
                     >
                       Enquire About {srv.shortTitle}
-                    </button>
+                    </AppLink>
                   </div>
                 </div>
 
@@ -221,12 +236,13 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate }) => {
             Schedule a free 30-minute introductory discovery consultation. We review your current priorities and recommend the most effective, highest-leverage engagement model.
           </p>
           <div className="pt-2">
-            <button
-              onClick={() => onNavigate('contact')}
-              className="px-6 py-3 bg-[#1B8A89] hover:bg-[#167271] text-white text-xs sm:text-sm font-semibold uppercase tracking-wider rounded shadow transition-all cursor-pointer"
+            <AppLink
+              page="contact"
+              onNavigate={onNavigate}
+              className="inline-block px-6 py-3 bg-[#1B8A89] hover:bg-[#167271] text-white text-xs sm:text-sm font-semibold uppercase tracking-wider rounded shadow transition-all cursor-pointer"
             >
               Book a Consultation
-            </button>
+            </AppLink>
           </div>
         </div>
       </section>

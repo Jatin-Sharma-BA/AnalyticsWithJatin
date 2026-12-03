@@ -16,22 +16,30 @@ import {
   Sparkles,
   Target,
   LineChart,
-  ShieldAlert
+  ShieldAlert,
+  Briefcase
 } from 'lucide-react';
-import { TestimonialSlider } from '../components/TestimonialSlider';
+import { FounderSection } from '../components/FounderSection';
+import { BizTattvaSection } from '../components/BizTattvaSection';
 import { FAQSection } from '../components/FAQSection';
 import heroImage from '../assets/images/consulting_strategy_hero_1793334166830.jpg';
+import consultingPhilosophyImage from '../assets/images/analyticwithjatin.jpeg';
+import { AppLink } from '../components/AppLink';
 
 interface HomePageProps {
   onNavigate: (page: PageRoute, slug?: string) => void;
 }
 
 export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
-  // Selected featured case studies (2 from Analytics, 2 from Business Engagements)
-  const featuredCaseStudies = [
-    CASE_STUDIES_DATA.find((c) => c.id === 'the-kollektor')!,
+  // Left Side: Startup & Business Engagements (PVC Wire & PU Copper Mineral Water)
+  const featuredStartupStudies = [
+    CASE_STUDIES_DATA.find((c) => c.id === 'pvc-electrical-wire')!,
+    CASE_STUDIES_DATA.find((c) => c.id === 'pu-copper-mineral-water')!,
+  ].filter(Boolean);
+
+  // Right Side: Analytics Projects (Hospital Performance Analytics & Nykaa Brand Perception)
+  const featuredAnalyticsStudies = [
     CASE_STUDIES_DATA.find((c) => c.id === 'hospital-performance-analytics')!,
-    CASE_STUDIES_DATA.find((c) => c.id === 'the-cinnamon-kitchen')!,
     CASE_STUDIES_DATA.find((c) => c.id === 'nykaa-brand-perception')!,
   ].filter(Boolean);
 
@@ -65,18 +73,20 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
               {/* Action Buttons */}
               <div className="pt-2 flex flex-wrap items-center gap-4">
-                <button
-                  onClick={() => onNavigate('contact')}
-                  className="px-6 py-3.5 bg-[#1B8A89] hover:bg-[#167271] active:scale-[0.98] text-white text-xs sm:text-sm font-semibold uppercase tracking-wider rounded transition-all shadow-md cursor-pointer whitespace-nowrap"
+                <AppLink
+                  page="contact"
+                  onNavigate={onNavigate}
+                  className="px-6 py-3.5 bg-[#1B8A89] hover:bg-[#167271] active:scale-[0.98] text-white text-xs sm:text-sm font-semibold uppercase tracking-wider rounded transition-all shadow-md cursor-pointer whitespace-nowrap inline-block"
                 >
                   Book a Consultation
-                </button>
-                <button
-                  onClick={() => onNavigate('services')}
-                  className="px-6 py-3.5 bg-transparent hover:bg-white/10 active:scale-[0.98] text-slate-200 hover:text-white border border-[#203B57] text-xs sm:text-sm font-semibold uppercase tracking-wider rounded transition-all cursor-pointer whitespace-nowrap"
+                </AppLink>
+                <AppLink
+                  page="services"
+                  onNavigate={onNavigate}
+                  className="px-6 py-3.5 bg-transparent hover:bg-white/10 active:scale-[0.98] text-slate-200 hover:text-white border border-[#203B57] text-xs sm:text-sm font-semibold uppercase tracking-wider rounded transition-all cursor-pointer whitespace-nowrap inline-block"
                 >
                   Explore Our Services
-                </button>
+                </AppLink>
               </div>
 
               {/* Core Pillars Adjacency */}
@@ -105,8 +115,13 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               <div className="relative rounded-lg overflow-hidden border border-[#203B57] shadow-2xl bg-[#0F1C2E]">
                 <img
                   src={heroImage}
-                  alt="Analytics with Jatin strategic boardroom session"
+                  alt="Analytics with Jatin strategic boardroom session and business consulting overview"
                   referrerPolicy="no-referrer"
+                  loading="eager"
+                  fetchPriority="high"
+                  decoding="async"
+                  width="600"
+                  height="400"
                   className="w-full h-80 sm:h-96 object-cover"
                 />
                 <div className="p-4 bg-[#14243A]/95 border-t border-[#203B57]">
@@ -135,6 +150,20 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 Better Business Decisions Start With Better Understanding.
               </h2>
               <div className="w-12 h-1 bg-[#1B8A89]"></div>
+
+              <div className="pt-2">
+                <div className="w-56 sm:w-60 mx-auto lg:mx-0 rounded-xl overflow-hidden border border-[#E3E8EF] bg-white p-2.5 shadow-xs">
+                  <img
+                    src={consultingPhilosophyImage}
+                    alt="Analytics with Jatin - Business Strategy and Analytics Brand Identity"
+                    loading="lazy"
+                    decoding="async"
+                    width="240"
+                    height="240"
+                    className="w-full h-auto object-contain rounded-lg"
+                  />
+                </div>
+              </div>
             </div>
 
             <div className="lg:col-span-7 space-y-5 text-sm sm:text-base text-[#344054] leading-relaxed">
@@ -228,12 +257,13 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               </div>
 
               <div className="pt-8">
-                <button
-                  onClick={() => onNavigate('for-startups')}
+                <AppLink
+                  page="for-startups"
+                  onNavigate={onNavigate}
                   className="w-full py-3 px-4 bg-[#14243A] hover:bg-[#203B57] text-white text-xs font-semibold uppercase tracking-wider rounded transition-colors flex items-center justify-center gap-2 cursor-pointer"
                 >
                   Explore Startup Solutions <ArrowRight className="w-4 h-4 text-[#1B8A89]" />
-                </button>
+                </AppLink>
               </div>
             </div>
 
@@ -279,12 +309,13 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               </div>
 
               <div className="pt-8">
-                <button
-                  onClick={() => onNavigate('for-growing-businesses')}
+                <AppLink
+                  page="for-growing-businesses"
+                  onNavigate={onNavigate}
                   className="w-full py-3 px-4 bg-[#14243A] hover:bg-[#203B57] text-white text-xs font-semibold uppercase tracking-wider rounded transition-colors flex items-center justify-center gap-2 cursor-pointer"
                 >
                   Explore Business Solutions <ArrowRight className="w-4 h-4 text-[#1B8A89]" />
-                </button>
+                </AppLink>
               </div>
             </div>
 
@@ -292,7 +323,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         </div>
       </section>
 
-      {/* SECTION 4: OUR 10 SERVICES */}
+      {/* SECTION 4: OUR 12 SERVICES */}
       <section className="py-20 bg-white border-b border-[#E3E8EF]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
@@ -305,20 +336,21 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 Comprehensive Business Support Across Strategy & Analytics.
               </h2>
               <p className="text-sm text-[#667085]">
-                Ten distinct, specialized consulting offerings. Each service is scoped with clear deliverables, rigorous analytical methodologies, and actionable execution roadmaps.
+                Twelve distinct, specialized consulting offerings. Each service is scoped with clear deliverables, rigorous analytical methodologies, and actionable execution roadmaps.
               </p>
             </div>
             <div>
-              <button
-                onClick={() => onNavigate('services')}
+              <AppLink
+                page="services"
+                onNavigate={onNavigate}
                 className="text-xs font-semibold uppercase tracking-wider text-[#14243A] hover:text-[#1B8A89] flex items-center gap-1.5 transition-colors cursor-pointer"
               >
                 View Full Specifications <ArrowRight className="w-4 h-4 text-[#1B8A89]" />
-              </button>
+              </AppLink>
             </div>
           </div>
 
-          {/* 10 Services Grid (3 cols on desktop, 2 on tablet, 1 on mobile) */}
+          {/* 12 Services Grid (3 cols on desktop, 2 on tablet, 1 on mobile) */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {SERVICES_DATA.map((srv) => (
               <div
@@ -359,13 +391,15 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 </div>
 
                 <div className="pt-6 mt-4 border-t border-[#E3E8EF]/80">
-                  <button
-                    onClick={() => onNavigate('service-detail', srv.slug)}
+                  <AppLink
+                    page="service-detail"
+                    slug={srv.slug}
+                    onNavigate={onNavigate}
                     className="w-full text-xs font-semibold text-[#14243A] group-hover:text-[#1B8A89] flex items-center justify-between transition-colors cursor-pointer"
                   >
                     <span>{srv.ctaText}</span>
                     <ArrowRight className="w-3.5 h-3.5 text-[#1B8A89] transition-transform group-hover:translate-x-1" />
-                  </button>
+                  </AppLink>
                 </div>
               </div>
             ))}
@@ -466,58 +500,143 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               </p>
             </div>
             <div>
-              <button
-                onClick={() => onNavigate('portfolio')}
+              <AppLink
+                page="portfolio"
+                onNavigate={onNavigate}
                 className="text-xs font-semibold uppercase tracking-wider text-[#14243A] hover:text-[#1B8A89] flex items-center gap-1.5 transition-colors cursor-pointer"
               >
-                View All 12 Case Studies <ArrowRight className="w-4 h-4 text-[#1B8A89]" />
-              </button>
+                View All {CASE_STUDIES_DATA.length} Case Studies <ArrowRight className="w-4 h-4 text-[#1B8A89]" />
+              </AppLink>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {featuredCaseStudies.map((cs) => (
-              <div
-                key={cs.id}
-                className="bg-[#F5F7FA] border border-[#E3E8EF] rounded-lg p-6 sm:p-8 flex flex-col justify-between hover:border-[#1B8A89]/50 transition-all shadow-sm"
-              >
-                <div className="space-y-4">
-                  <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
-                    <span className="font-semibold text-[#14243A]">{cs.category}</span>
-                    <span aria-hidden="true">·</span>
-                    <span>{cs.industry}</span>
-                  </div>
-
-                  <h3 className="text-xl font-bold text-[#14243A] font-['Manrope'] leading-snug">
-                    {cs.title}
+          {/* Side-by-Side: Left: Startup & Business Engagements | Right: Analytics Projects */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 items-start">
+            
+            {/* LEFT SIDE: Startup & Business Engagements */}
+            <div className="space-y-6">
+              <div className="flex items-center justify-between pb-3 border-b border-[#E3E8EF]">
+                <div className="flex items-center gap-2">
+                  <Briefcase className="w-4 h-4 text-[#1B8A89]" />
+                  <h3 className="text-lg font-bold text-[#14243A] font-['Manrope']">
+                    Startup & Business Engagements
                   </h3>
-
-                  <p className="text-sm text-[#344054] leading-relaxed line-clamp-3">
-                    {cs.summary}
-                  </p>
-
-                  <div className="p-4 bg-white border border-[#E3E8EF] rounded text-xs space-y-1.5">
-                    <div className="font-semibold text-slate-800">Key Analytical Finding:</div>
-                    <p className="text-slate-600 line-clamp-2">
-                      {cs.keyFindings[0]}
-                    </p>
-                  </div>
                 </div>
-
-                <div className="pt-6 mt-6 border-t border-[#E3E8EF] flex items-center justify-between">
-                  <div className="text-xs text-slate-500 font-mono">
-                    {cs.projectNature}
-                  </div>
-                  <button
-                    onClick={() => onNavigate('case-study-detail', cs.slug)}
-                    className="text-xs font-semibold text-[#14243A] hover:text-[#1B8A89] flex items-center gap-1.5 cursor-pointer"
-                  >
-                    <span>Read Full 13-Point Study</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-[#1B8A89]" />
-                  </button>
-                </div>
+                <span className="text-[11px] font-mono font-semibold text-[#1B8A89] bg-[#F5F7FA] px-2.5 py-0.5 rounded border border-[#E3E8EF]">
+                  Advisory & Strategy
+                </span>
               </div>
-            ))}
+
+              <div className="space-y-6">
+                {featuredStartupStudies.map((cs) => (
+                  <div
+                    key={cs.id}
+                    className="bg-[#F5F7FA] border border-[#E3E8EF] rounded-lg p-6 sm:p-8 flex flex-col justify-between hover:border-[#1B8A89]/50 transition-all shadow-sm"
+                  >
+                    <div className="space-y-4">
+                      <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
+                        <span className="font-semibold text-[#14243A]">{cs.category}</span>
+                        <span aria-hidden="true">·</span>
+                        <span>{cs.industry}</span>
+                      </div>
+
+                      <h3 className="text-xl font-bold text-[#14243A] font-['Manrope'] leading-snug">
+                        {cs.title}
+                      </h3>
+
+                      <p className="text-sm text-[#344054] leading-relaxed line-clamp-3">
+                        {cs.summary}
+                      </p>
+
+                      <div className="p-4 bg-white border border-[#E3E8EF] rounded text-xs space-y-1.5">
+                        <div className="font-semibold text-slate-800">Key Analytical Finding:</div>
+                        <p className="text-slate-600 line-clamp-2">
+                          {cs.keyFindings[0]}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="pt-6 mt-6 border-t border-[#E3E8EF] flex items-center justify-between">
+                      <div className="text-xs text-slate-500 font-mono">
+                        {cs.projectNature}
+                      </div>
+                      <AppLink
+                        page="case-study-detail"
+                        slug={cs.slug}
+                        onNavigate={onNavigate}
+                        className="text-xs font-semibold text-[#14243A] hover:text-[#1B8A89] flex items-center gap-1.5 cursor-pointer"
+                      >
+                        <span>Read Full 13-Point Study</span>
+                        <ArrowRight className="w-3.5 h-3.5 text-[#1B8A89]" />
+                      </AppLink>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* RIGHT SIDE: Analytics Projects */}
+            <div className="space-y-6">
+              <div className="flex items-center justify-between pb-3 border-b border-[#E3E8EF]">
+                <div className="flex items-center gap-2">
+                  <BarChart3 className="w-4 h-4 text-[#1B8A89]" />
+                  <h3 className="text-lg font-bold text-[#14243A] font-['Manrope']">
+                    Analytics Projects
+                  </h3>
+                </div>
+                <span className="text-[11px] font-mono font-semibold text-[#1B8A89] bg-[#F5F7FA] px-2.5 py-0.5 rounded border border-[#E3E8EF]">
+                  Data & Dashboards
+                </span>
+              </div>
+
+              <div className="space-y-6">
+                {featuredAnalyticsStudies.map((cs) => (
+                  <div
+                    key={cs.id}
+                    className="bg-[#F5F7FA] border border-[#E3E8EF] rounded-lg p-6 sm:p-8 flex flex-col justify-between hover:border-[#1B8A89]/50 transition-all shadow-sm"
+                  >
+                    <div className="space-y-4">
+                      <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
+                        <span className="font-semibold text-[#14243A]">{cs.category}</span>
+                        <span aria-hidden="true">·</span>
+                        <span>{cs.industry}</span>
+                      </div>
+
+                      <h3 className="text-xl font-bold text-[#14243A] font-['Manrope'] leading-snug">
+                        {cs.title}
+                      </h3>
+
+                      <p className="text-sm text-[#344054] leading-relaxed line-clamp-3">
+                        {cs.summary}
+                      </p>
+
+                      <div className="p-4 bg-white border border-[#E3E8EF] rounded text-xs space-y-1.5">
+                        <div className="font-semibold text-slate-800">Key Analytical Finding:</div>
+                        <p className="text-slate-600 line-clamp-2">
+                          {cs.keyFindings[0]}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="pt-6 mt-6 border-t border-[#E3E8EF] flex items-center justify-between">
+                      <div className="text-xs text-slate-500 font-mono">
+                        {cs.projectNature}
+                      </div>
+                      <AppLink
+                        page="case-study-detail"
+                        slug={cs.slug}
+                        onNavigate={onNavigate}
+                        className="text-xs font-semibold text-[#14243A] hover:text-[#1B8A89] flex items-center gap-1.5 cursor-pointer"
+                      >
+                        <span>Read Full 13-Point Study</span>
+                        <ArrowRight className="w-3.5 h-3.5 text-[#1B8A89]" />
+                      </AppLink>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
           </div>
 
         </div>
@@ -597,13 +716,16 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         </div>
       </section>
 
-      {/* SECTION 8: VERIFIED CLIENT TESTIMONIALS (SLIDER) */}
-      <TestimonialSlider onNavigate={onNavigate} />
+      {/* SECTION 8: THE PERSON BEHIND ANALYTICS WITH JATIN */}
+      <FounderSection onNavigate={onNavigate} />
 
-      {/* SECTION 9: FREQUENTLY ASKED QUESTIONS */}
+      {/* SECTION 9: BEYOND CONSULTANCY — INTRODUCING BIZTATTVA */}
+      <BizTattvaSection />
+
+      {/* SECTION 10: FREQUENTLY ASKED QUESTIONS */}
       <FAQSection onNavigate={onNavigate} />
 
-      {/* SECTION 10: FINAL CONSULTATION CTA */}
+      {/* SECTION 11: FINAL CONSULTATION CTA */}
       <section className="py-20 bg-[#14243A] text-white">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
           <div className="text-xs font-bold uppercase tracking-widest text-[#1B8A89]">
@@ -619,18 +741,20 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           </p>
 
           <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <button
-              onClick={() => onNavigate('contact')}
-              className="w-full sm:w-auto px-8 py-3.5 bg-[#1B8A89] hover:bg-[#167271] active:scale-[0.98] text-white text-xs sm:text-sm font-semibold uppercase tracking-wider rounded transition-all shadow-md cursor-pointer whitespace-nowrap"
+            <AppLink
+              page="contact"
+              onNavigate={onNavigate}
+              className="w-full sm:w-auto px-8 py-3.5 bg-[#1B8A89] hover:bg-[#167271] active:scale-[0.98] text-white text-xs sm:text-sm font-semibold uppercase tracking-wider rounded transition-all shadow-md cursor-pointer whitespace-nowrap inline-block text-center"
             >
               Book a Consultation
-            </button>
-            <button
-              onClick={() => onNavigate('portfolio')}
-              className="w-full sm:w-auto px-8 py-3.5 bg-transparent hover:bg-white/10 active:scale-[0.98] text-slate-200 border border-[#203B57] text-xs sm:text-sm font-semibold uppercase tracking-wider rounded transition-all cursor-pointer whitespace-nowrap"
+            </AppLink>
+            <AppLink
+              page="portfolio"
+              onNavigate={onNavigate}
+              className="w-full sm:w-auto px-8 py-3.5 bg-transparent hover:bg-white/10 active:scale-[0.98] text-slate-200 border border-[#203B57] text-xs sm:text-sm font-semibold uppercase tracking-wider rounded transition-all cursor-pointer whitespace-nowrap inline-block text-center"
             >
               Review Case Studies
-            </button>
+            </AppLink>
           </div>
 
           <div className="pt-8 text-xs text-slate-400">

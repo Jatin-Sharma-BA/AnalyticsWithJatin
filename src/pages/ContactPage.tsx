@@ -19,6 +19,13 @@ import {
   Calendar
 } from 'lucide-react';
 
+// ============================================================================
+// WEB3FORMS ACCESS KEY CONFIGURATION (Recipient: analytics.jatin@gmail.com)
+// Access Key linked to analytics.jatin@gmail.com for https://api.web3forms.com/submit
+// ============================================================================
+const WEB3FORMS_ACCESS_KEY =
+  import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || 'b8948844-b962-4d85-9d7f-4c60c34ccd3a';
+
 interface ContactPageProps {
   initialSubject?: string;
   onNavigate: (page: PageRoute, slug?: string) => void;
@@ -41,6 +48,10 @@ export const ContactPage: React.FC<ContactPageProps> = ({ initialSubject, onNavi
     _honeypot: '', // Spam protection
   });
 
+  const [referenceId, setReferenceId] = useState<string>('');
+  const [isSubmitted, setIsSubmitted] = useState<boolean>(false);
+  const [deliveryStatus, setDeliveryStatus] = useState<'dispatched' | 'saved_only'>('dispatched');
+  const [needsActivation, setNeedsActivation] = useState<boolean>(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
@@ -100,9 +111,10 @@ export const ContactPage: React.FC<ContactPageProps> = ({ initialSubject, onNavi
     }
 
     const cleanPhone = sanitizeText(formData.contactNumber);
+    const phoneDigitsCount = (cleanPhone.match(/\d/g) || []).length;
     if (!cleanPhone) {
       newErrors.contactNumber = 'Contact number is required.';
-    } else if (cleanPhone.length < 8 || !/[0-9]/.test(cleanPhone)) {
+    } else if (phoneDigitsCount < 7 || !/^[+\d\s().-]+$/.test(cleanPhone)) {
       newErrors.contactNumber = 'Please enter a valid phone number with country/area code (e.g. +91 9517340696).';
     }
 
@@ -138,7 +150,41 @@ export const ContactPage: React.FC<ContactPageProps> = ({ initialSubject, onNavi
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const clearFieldError = (field: string) => {
+    setErrors((prev) => {
+      if (!prev[field]) return prev;
+      const next = { ...prev };
+      delete next[field];
+      return next;
+    });
+  };
+
+  const buildMailtoHref = (inquiry: ConsultationInquiry) => {
+    const subject = `[${inquiry.id}] Consultation Enquiry: ${inquiry.companyName} — ${inquiry.serviceOfInterest}`;
+    const body = [
+      `Reference ID: ${inquiry.id}`,
+      `Full Name: ${inquiry.name}`,
+      `Business Email: ${inquiry.businessEmail}`,
+      `Contact Number: ${inquiry.contactNumber}`,
+      `Company / Venture: ${inquiry.companyName}`,
+      inquiry.website ? `Website: ${inquiry.website}` : null,
+      `Client Category: ${inquiry.clientCategory}`,
+      `Service of Interest: ${inquiry.serviceOfInterest}`,
+      `Expected Timeline: ${inquiry.expectedTimeline}`,
+      `Advisory Budget: ${inquiry.budgetRange || 'Open to discussion'}`,
+      '',
+      'Primary Business Challenge & Goals:',
+      inquiry.businessChallenge,
+      '',
+      `Submitted At: ${new Date(inquiry.createdAt).toLocaleString()}`
+    ]
+      .filter((line): line is string => line !== null)
+      .join('\n');
+
+    return `mailto:analytics.jatin@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  };
+
+  const handleFormSubmit = async (e: React.SyntheticEvent) => {
     e.preventDefault();
 
     // Spam honeypot detection
@@ -152,24 +198,61 @@ export const ContactPage: React.FC<ContactPageProps> = ({ initialSubject, onNavi
 
     setIsSubmitting(true);
     setSubmitError(null);
+    setNeedsActivation(false);
 
-    const referenceId = generateInquiryReferenceId();
+    // 1. Generate Unique Inquiry Reference ID (e.g., AWJ-8M3K9P)
+    const uniqueId = referenceId || generateInquiryReferenceId();
+    setReferenceId(uniqueId);
 
-    // Sanitize all captured fields
+    // 2. Prepare sanitized inquiry & Web3Forms payload for analytics.jatin@gmail.com
+    const cleanName = sanitizeText(formData.name);
+    const cleanEmail = formData.businessEmail.trim().toLowerCase();
+    const cleanPhone = sanitizeText(formData.contactNumber);
+    const cleanCompany = sanitizeText(formData.companyName);
+    const cleanWebsite = formData.website ? sanitizeText(formData.website) : '';
+    const cleanService = sanitizeText(formData.serviceOfInterest);
+    const cleanChallenge = sanitizeText(formData.businessChallenge);
+    const cleanTimeline = sanitizeText(formData.expectedTimeline);
+    const cleanBudget = sanitizeText(formData.budgetRange || 'Open to discussion');
+    const createdAt = new Date().toISOString();
+
+    const accessKey = WEB3FORMS_ACCESS_KEY.trim();
+
+    const formPayload = new FormData();
+    // Place your Web3Forms Access Key in WEB3FORMS_ACCESS_KEY at the top of this file
+    formPayload.append('access_key', accessKey);
+    formPayload.append('subject', `[${uniqueId}] New Consultation Enquiry — ${cleanCompany} (${cleanService})`);
+    formPayload.append('from_name', `${cleanName} (${cleanCompany})`);
+    formPayload.append('replyto', cleanEmail);
+    formPayload.append('Reference ID', uniqueId);
+    formPayload.append('name', cleanName);
+    formPayload.append('email', cleanEmail);
+    formPayload.append('Contact Number', cleanPhone);
+    formPayload.append('Company / Venture', cleanCompany);
+    formPayload.append('Website', cleanWebsite || 'Not provided');
+    formPayload.append('Client Category', formData.clientCategory);
+    formPayload.append('Service of Interest', cleanService);
+    formPayload.append('Expected Timeline', cleanTimeline);
+    formPayload.append('Advisory Budget', cleanBudget);
+    formPayload.append('message', cleanChallenge);
+    formPayload.append('Consent Confirmed', formData.consent ? 'Yes' : 'No');
+    formPayload.append('Recipient Target', 'analytics.jatin@gmail.com');
+    formPayload.append('Submission Timestamp', createdAt);
+
     const sanitizedInquiry: ConsultationInquiry = {
-      id: referenceId,
-      name: sanitizeText(formData.name),
-      businessEmail: formData.businessEmail.trim().toLowerCase(),
-      contactNumber: sanitizeText(formData.contactNumber),
-      companyName: sanitizeText(formData.companyName),
-      website: formData.website ? sanitizeText(formData.website) : undefined,
+      id: uniqueId,
+      name: cleanName,
+      businessEmail: cleanEmail,
+      contactNumber: cleanPhone,
+      companyName: cleanCompany,
+      website: cleanWebsite || undefined,
       clientCategory: formData.clientCategory,
-      serviceOfInterest: sanitizeText(formData.serviceOfInterest),
-      businessChallenge: sanitizeText(formData.businessChallenge),
-      expectedTimeline: sanitizeText(formData.expectedTimeline),
-      budgetRange: formData.budgetRange ? sanitizeText(formData.budgetRange) : 'Open to discussion',
+      serviceOfInterest: cleanService,
+      businessChallenge: cleanChallenge,
+      expectedTimeline: cleanTimeline,
+      budgetRange: cleanBudget,
       consent: formData.consent,
-      createdAt: new Date().toISOString()
+      createdAt
     };
 
     // Store in localStorage for audit & persistence
@@ -182,78 +265,99 @@ export const ContactPage: React.FC<ContactPageProps> = ({ initialSubject, onNavi
       // Safe fallback if localStorage disabled
     }
 
-    // Direct endpoint submission strictly to analytics.jatin@gmail.com
-    const targetEndpoint = 'https://formsubmit.co/ajax/analytics.jatin@gmail.com';
-
-    const payload = {
-      _subject: `[${referenceId}] New Consulting Request: ${sanitizedInquiry.companyName} (${sanitizedInquiry.name})`,
-      _replyto: sanitizedInquiry.businessEmail,
-      _template: 'table',
-      _captcha: 'false',
-      _autoresponse: `Thank you for contacting Analytics with Jatin. We have received your consultation inquiry [Reference ID: ${referenceId}] and will respond within 24 business hours.`,
-      target_recipient: 'analytics.jatin@gmail.com',
-      inquiry_reference_id: referenceId,
-      full_name: sanitizedInquiry.name,
-      business_email: sanitizedInquiry.businessEmail,
-      contact_number: sanitizedInquiry.contactNumber,
-      company_name: sanitizedInquiry.companyName,
-      website: sanitizedInquiry.website || 'N/A',
-      client_category: sanitizedInquiry.clientCategory,
-      service_of_interest: sanitizedInquiry.serviceOfInterest,
-      expected_timeline: sanitizedInquiry.expectedTimeline,
-      budget_range: sanitizedInquiry.budgetRange,
-      business_challenge_summary: sanitizedInquiry.businessChallenge,
-      submission_time: sanitizedInquiry.createdAt,
-      confidentiality_consent: 'Accepted'
-    };
+    // Fail explicitly if the Web3Forms Access Key has not been configured yet
+    if (!accessKey || accessKey === 'YOUR_WEB3FORMS_ACCESS_KEY') {
+      setPendingFallbackInquiry(sanitizedInquiry);
+      setNeedsActivation(false);
+      setSubmitError(
+        'Email delivery requires a Web3Forms Access Key linked to analytics.jatin@gmail.com. Get your free key at https://web3forms.com/ and place it in WEB3FORMS_ACCESS_KEY (ContactPage.tsx). Your enquiry (' +
+        uniqueId + ') is saved locally and can also be sent right now via "Send via Email App" below.'
+      );
+      setIsSubmitting(false);
+      return;
+    }
 
     try {
-      const response = await fetch(targetEndpoint, {
-        method: 'POST',
+      // 3. Submit enquiry FormData payload to Web3Forms API for delivery to analytics.jatin@gmail.com
+      // Using FormData without a custom Content-Type avoids unnecessary CORS preflight OPTIONS requests
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
         headers: {
-          'Content-Type': 'application/json',
           'Accept': 'application/json'
         },
-        body: JSON.stringify(payload)
+        body: formPayload
       });
 
       const result = await response.json().catch(() => null);
+      const isWeb3FormsSuccess =
+        response.ok && (result?.success === true || result?.success === 'true');
 
-      if (!response.ok) {
-        throw new Error(result?.message || `Mail service returned status ${response.status}`);
+      if (isWeb3FormsSuccess) {
+        setDeliveryStatus('dispatched');
+        setIsSubmitted(true);
+        setSubmittedInquiry(sanitizedInquiry);
+        setPendingFallbackInquiry(null);
+        setSubmitError(null);
+        setNeedsActivation(false);
+        window.scrollTo({ top: 120, behavior: 'smooth' });
+      } else {
+        const message = typeof result?.message === 'string' ? result.message : '';
+        const activationPending = /activat|confirm|verify/i.test(message);
+
+        setPendingFallbackInquiry(sanitizedInquiry);
+        setNeedsActivation(activationPending);
+
+        setSubmitError(
+          message
+            ? `${message} (Reference ID: ${uniqueId}). Please verify your Web3Forms Access Key or use "Send via Email App" below.`
+            : 'Unable to dispatch automatically right now. Your enquiry details have been saved with Reference ID ' +
+              uniqueId + '. Please retry or click "Send via Email App" to email analytics.jatin@gmail.com directly.'
+        );
       }
-
-      // Successful transmission
-      setSubmittedInquiry(sanitizedInquiry);
-      setPendingFallbackInquiry(null);
-      setSubmitError(null);
-      window.scrollTo({ top: 120, behavior: 'smooth' });
-    } catch (err: unknown) {
-      console.warn('FormSubmit endpoint status note:', err);
-      // In sandbox environments or offline network modes where third-party requests are blocked,
-      // save inquiry securely and allow user to immediately proceed to confirmation summary
+    } catch (error) {
+      console.error("Submission error:", error);
       setPendingFallbackInquiry(sanitizedInquiry);
+      setNeedsActivation(false);
       setSubmitError(
-        'The direct email endpoint connection encountered a network block or timeout. Your consultation data has been validated and safely saved with Reference ID ' +
-        referenceId + '. You can retry or proceed directly to view your confirmation summary and email receipt.'
+        'Unable to reach the Web3Forms delivery service due to a network issue. Your consultation data has been validated and saved with Reference ID ' +
+        uniqueId + '. You can retry or send it directly via your email app to analytics.jatin@gmail.com.'
       );
     } finally {
       setIsSubmitting(false);
     }
   };
 
+  const handleSubmit = handleFormSubmit;
+
+  const activeInquiry: ConsultationInquiry | null = submittedInquiry || (isSubmitted && referenceId ? {
+    id: referenceId,
+    name: formData.name,
+    businessEmail: formData.businessEmail.trim().toLowerCase(),
+    contactNumber: formData.contactNumber,
+    companyName: formData.companyName,
+    website: formData.website || undefined,
+    clientCategory: formData.clientCategory,
+    serviceOfInterest: formData.serviceOfInterest,
+    businessChallenge: formData.businessChallenge,
+    expectedTimeline: formData.expectedTimeline,
+    budgetRange: formData.budgetRange || 'Open to discussion',
+    consent: formData.consent,
+    createdAt: new Date().toISOString()
+  } : null);
+
   const handleCopySummary = () => {
-    if (!submittedInquiry) return;
-    const text = `CONSULTATION INQUIRY REFERENCE: ${submittedInquiry.id}
-Client: ${submittedInquiry.name} (${submittedInquiry.companyName})
-Email: ${submittedInquiry.businessEmail} | Phone: ${submittedInquiry.contactNumber}
-Category: ${submittedInquiry.clientCategory}
-Service: ${submittedInquiry.serviceOfInterest}
-Timeline: ${submittedInquiry.expectedTimeline} | Budget: ${submittedInquiry.budgetRange || 'Open'}
+    const target = activeInquiry || submittedInquiry;
+    if (!target) return;
+    const text = `CONSULTATION INQUIRY REFERENCE: ${target.id}
+Client: ${target.name} (${target.companyName})
+Email: ${target.businessEmail} | Phone: ${target.contactNumber}
+Category: ${target.clientCategory}
+Service: ${target.serviceOfInterest}
+Timeline: ${target.expectedTimeline} | Budget: ${target.budgetRange || 'Open'}
 Challenge Summary:
-${submittedInquiry.businessChallenge}
+${target.businessChallenge}
 Target Recipient: analytics.jatin@gmail.com (+91 9517340696)
-Submitted At: ${new Date(submittedInquiry.createdAt).toLocaleString()}`;
+Submitted At: ${new Date(target.createdAt).toLocaleString()}`;
 
     navigator.clipboard.writeText(text);
     setCopiedSummary(true);
@@ -261,27 +365,28 @@ Submitted At: ${new Date(submittedInquiry.createdAt).toLocaleString()}`;
   };
 
   const handleDownloadSummary = () => {
-    if (!submittedInquiry) return;
+    const target = activeInquiry || submittedInquiry;
+    if (!target) return;
     const text = `ANALYTICS WITH JATIN - CONSULTATION INQUIRY SUMMARY
-Reference ID: ${submittedInquiry.id}
-Date: ${new Date(submittedInquiry.createdAt).toLocaleString()}
+Reference ID: ${target.id}
+Date: ${new Date(target.createdAt).toLocaleString()}
 Target Email Endpoint: analytics.jatin@gmail.com
 
 --- CLIENT DETAILS ---
-Full Name: ${submittedInquiry.name}
-Business Email: ${submittedInquiry.businessEmail}
-Contact Number: ${submittedInquiry.contactNumber}
-Company Name: ${submittedInquiry.companyName}
-Website: ${submittedInquiry.website || 'N/A'}
-Client Category: ${submittedInquiry.clientCategory}
+Full Name: ${target.name}
+Business Email: ${target.businessEmail}
+Contact Number: ${target.contactNumber}
+Company Name: ${target.companyName}
+Website: ${target.website || 'N/A'}
+Client Category: ${target.clientCategory}
 
 --- CONSULTATION SCOPE ---
-Service of Interest: ${submittedInquiry.serviceOfInterest}
-Expected Timeline: ${submittedInquiry.expectedTimeline}
-Budget Range: ${submittedInquiry.budgetRange || 'Open to discussion'}
+Service of Interest: ${target.serviceOfInterest}
+Expected Timeline: ${target.expectedTimeline}
+Budget Range: ${target.budgetRange || 'Open to discussion'}
 
 --- BUSINESS CHALLENGE ---
-${submittedInquiry.businessChallenge}
+${target.businessChallenge}
 
 --- CONSULTANCY CONTACT ---
 Analytics with Jatin
@@ -293,7 +398,7 @@ Notice: We respond to commercial inquiries within 24 business hours.`;
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = `Consultation-Inquiry-${submittedInquiry.id}.txt`;
+    link.download = `Consultation-Inquiry-${target.id}.txt`;
     link.click();
     URL.revokeObjectURL(url);
   };
@@ -440,34 +545,45 @@ Notice: We respond to commercial inquiries within 24 business hours.`;
           {/* Right Column: Working Consultation Enquiry Form (7 cols) */}
           <div className="lg:col-span-7">
             
-            {submittedInquiry ? (
-              /* Success Confirmation Box */
-              <div className="bg-white border border-emerald-300 rounded-lg p-8 shadow-sm space-y-6 animate-in fade-in duration-200">
+            {activeInquiry ? (
+              /* Success / Saved Summary Confirmation Box */
+              <div className={`bg-white border rounded-lg p-8 shadow-sm space-y-6 animate-in fade-in duration-200 ${deliveryStatus === 'dispatched' ? 'border-emerald-300' : 'border-amber-300'}`}>
                 <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 bg-emerald-100 text-emerald-700 rounded-full flex items-center justify-center shrink-0">
-                    <CheckCircle2 className="w-6 h-6" />
+                  <div className={`w-12 h-12 rounded-full flex items-center justify-center shrink-0 ${deliveryStatus === 'dispatched' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}`}>
+                    {deliveryStatus === 'dispatched' ? <CheckCircle2 className="w-6 h-6" /> : <AlertCircle className="w-6 h-6" />}
                   </div>
                   <div>
-                    <div className="text-xs font-bold uppercase tracking-wider text-emerald-700">
-                      Inquiry Dispatched Successfully
+                    <div className={`text-xs font-bold uppercase tracking-wider ${deliveryStatus === 'dispatched' ? 'text-emerald-700' : 'text-amber-700'}`}>
+                      {deliveryStatus === 'dispatched' ? 'Inquiry Dispatched Successfully' : 'Inquiry Saved — Action Required to Send'}
                     </div>
                     <h3 className="text-xl font-bold text-[#14243A] font-['Manrope']">
-                      Consultation Request Confirmed
+                      {deliveryStatus === 'dispatched' ? 'Consultation Request Confirmed' : 'Consultation Summary Ready'}
                     </h3>
                     <p className="text-xs text-slate-500 mt-0.5">
-                      Inquiry Reference ID: <strong className="font-mono text-[#1B8A89] text-sm">{submittedInquiry.id}</strong>
+                      Inquiry Reference ID: <strong className="font-mono text-[#1B8A89] text-sm">{activeInquiry.id}</strong>
                     </p>
                   </div>
                 </div>
 
-                <div className="p-4 bg-emerald-50 border border-emerald-200 rounded text-xs text-emerald-950 space-y-1.5 leading-relaxed">
-                  <p className="font-medium">
-                    Thank you, {submittedInquiry.name}. Your strategic consultation request for <strong>{submittedInquiry.companyName}</strong> has been routed directly to <span className="font-mono font-bold text-emerald-900">analytics.jatin@gmail.com</span>.
-                  </p>
-                  <p className="text-emerald-800">
-                    We review all business context prior to introductory calls and will respond with preliminary analysis and calendar booking options within 24 business hours.
-                  </p>
-                </div>
+                {deliveryStatus === 'dispatched' ? (
+                  <div className="p-4 bg-emerald-50 border border-emerald-200 rounded text-xs text-emerald-950 space-y-1.5 leading-relaxed">
+                    <p className="font-medium">
+                      Thank you, {activeInquiry.name}. Your strategic consultation request for <strong>{activeInquiry.companyName}</strong> has been routed directly to <span className="font-mono font-bold text-emerald-900">analytics.jatin@gmail.com</span>.
+                    </p>
+                    <p className="text-emerald-800">
+                      We review all business context prior to introductory calls and will respond with preliminary analysis and calendar booking options within 24 business hours.
+                    </p>
+                  </div>
+                ) : (
+                  <div className="p-4 bg-amber-50 border border-amber-200 rounded text-xs text-amber-950 space-y-1.5 leading-relaxed">
+                    <p className="font-medium">
+                      Your consultation details for <strong>{activeInquiry.companyName}</strong> have been saved locally, but automatic delivery to <span className="font-mono font-bold text-amber-900">analytics.jatin@gmail.com</span> could not be verified.
+                    </p>
+                    <p className="text-amber-800">
+                      Please click <strong>Email Direct Copy</strong> below to send your enquiry straight to <span className="font-mono font-semibold">analytics.jatin@gmail.com</span>.
+                    </p>
+                  </div>
+                )}
 
                 {/* Structured Summary Box */}
                 <div className="bg-[#F5F7FA] border border-[#E3E8EF] rounded-lg p-5 space-y-3 text-xs text-slate-700">
@@ -476,44 +592,56 @@ Notice: We respond to commercial inquiries within 24 business hours.`;
                       Consultation Submission Record
                     </span>
                     <span className="text-[11px] font-mono text-slate-500">
-                      {new Date(submittedInquiry.createdAt).toLocaleString()}
+                      {new Date(activeInquiry.createdAt).toLocaleString()}
                     </span>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                     <div>
                       <span className="text-slate-400 block text-[11px]">Client Name & Venture:</span>
-                      <span className="font-semibold text-slate-800">{submittedInquiry.name}</span> · <span className="text-slate-700">{submittedInquiry.companyName}</span>
+                      <span className="font-semibold text-slate-800">{activeInquiry.name}</span> · <span className="text-slate-700">{activeInquiry.companyName}</span>
                     </div>
                     <div>
                       <span className="text-slate-400 block text-[11px]">Client Category:</span>
-                      <span className="font-semibold text-slate-800">{submittedInquiry.clientCategory}</span>
+                      <span className="font-semibold text-slate-800">{activeInquiry.clientCategory}</span>
                     </div>
                     <div>
                       <span className="text-slate-400 block text-[11px]">Contact Details:</span>
-                      <span className="text-slate-800 font-medium">{submittedInquiry.businessEmail}</span>
-                      <span className="block text-slate-600">{submittedInquiry.contactNumber}</span>
+                      <span className="text-slate-800 font-medium">{activeInquiry.businessEmail}</span>
+                      <span className="block text-slate-600">{activeInquiry.contactNumber}</span>
                     </div>
                     <div>
                       <span className="text-slate-400 block text-[11px]">Service of Interest:</span>
-                      <span className="font-semibold text-[#14243A]">{submittedInquiry.serviceOfInterest}</span>
+                      <span className="font-semibold text-[#14243A]">{activeInquiry.serviceOfInterest}</span>
                     </div>
                     <div>
                       <span className="text-slate-400 block text-[11px]">Expected Timeline:</span>
-                      <span className="text-slate-800">{submittedInquiry.expectedTimeline}</span>
+                      <span className="text-slate-800">{activeInquiry.expectedTimeline}</span>
                     </div>
                     <div>
                       <span className="text-slate-400 block text-[11px]">Advisory Budget:</span>
-                      <span className="text-slate-800">{submittedInquiry.budgetRange || 'Open to discussion'}</span>
+                      <span className="text-slate-800">{activeInquiry.budgetRange || 'Open to discussion'}</span>
                     </div>
-                    {submittedInquiry.website && (
-                      <div className="sm:col-span-2">
-                        <span className="text-slate-400 block text-[11px]">Website:</span>
-                        <a href={submittedInquiry.website} target="_blank" rel="noreferrer" className="text-[#1B8A89] hover:underline">
-                          {submittedInquiry.website}
-                        </a>
-                      </div>
-                    )}
+                    {activeInquiry.website && (() => {
+                      const raw = activeInquiry.website.trim();
+                      const safeHref = /^https?:\/\//i.test(raw)
+                        ? raw
+                        : /^[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/.test(raw)
+                          ? `https://${raw}`
+                          : null;
+                      return (
+                        <div className="sm:col-span-2">
+                          <span className="text-slate-400 block text-[11px]">Website:</span>
+                          {safeHref ? (
+                            <a href={safeHref} target="_blank" rel="noopener noreferrer" className="text-[#1B8A89] hover:underline">
+                              {activeInquiry.website}
+                            </a>
+                          ) : (
+                            <span className="text-slate-700">{activeInquiry.website}</span>
+                          )}
+                        </div>
+                      );
+                    })()}
                   </div>
 
                   <div className="pt-2 border-t border-[#E3E8EF]">
@@ -521,13 +649,18 @@ Notice: We respond to commercial inquiries within 24 business hours.`;
                       Business Challenge Overview:
                     </span>
                     <p className="text-slate-800 bg-white p-3 rounded border border-[#E3E8EF] leading-relaxed italic">
-                      "{submittedInquiry.businessChallenge}"
+                      "{activeInquiry.businessChallenge}"
                     </p>
                   </div>
 
                   <div className="pt-2 text-[11px] text-slate-500 flex items-center justify-between">
                     <span>Recipient Target: <strong className="text-slate-700">analytics.jatin@gmail.com</strong></span>
-                    <span>Status: <strong className="text-emerald-700">Logged & Dispatched</strong></span>
+                    <span>
+                      Status:{' '}
+                      <strong className={deliveryStatus === 'dispatched' ? 'text-emerald-700' : 'text-amber-700'}>
+                        {deliveryStatus === 'dispatched' ? 'Logged & Dispatched' : 'Saved Locally — Email Copy Below'}
+                      </strong>
+                    </span>
                   </div>
                 </div>
 
@@ -548,7 +681,7 @@ Notice: We respond to commercial inquiries within 24 business hours.`;
                     Download Receipt (.txt)
                   </button>
                   <a
-                    href={`mailto:analytics.jatin@gmail.com?subject=${encodeURIComponent(`[${submittedInquiry.id}] Inquiry Copy: ${submittedInquiry.companyName}`)}&body=${encodeURIComponent(`Reference ID: ${submittedInquiry.id}\nClient: ${submittedInquiry.name} (${submittedInquiry.companyName})\nEmail: ${submittedInquiry.businessEmail} | Phone: ${submittedInquiry.contactNumber}\nService: ${submittedInquiry.serviceOfInterest}\n\nChallenge:\n${submittedInquiry.businessChallenge}`)}`}
+                    href={buildMailtoHref(activeInquiry)}
                     className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold rounded flex items-center gap-1.5 transition-colors cursor-pointer"
                   >
                     <Mail className="w-3.5 h-3.5 text-[#1B8A89]" />
@@ -557,6 +690,10 @@ Notice: We respond to commercial inquiries within 24 business hours.`;
                   <button
                     onClick={() => {
                       setSubmittedInquiry(null);
+                      setIsSubmitted(false);
+                      setDeliveryStatus('dispatched');
+                      setNeedsActivation(false);
+                      setReferenceId('');
                       setPendingFallbackInquiry(null);
                       setSubmitError(null);
                       setFormData({
@@ -583,12 +720,17 @@ Notice: We respond to commercial inquiries within 24 business hours.`;
             ) : (
               /* The Working Form */
               <form
-                onSubmit={handleSubmit}
-                action="https://formsubmit.co/analytics.jatin@gmail.com"
+                onSubmit={handleFormSubmit}
+                action="https://api.web3forms.com/submit"
                 method="POST"
                 className="bg-white border border-[#E3E8EF] rounded-lg p-7 sm:p-8 shadow-xs space-y-6"
                 noValidate
               >
+                {/* Web3Forms Access Key & email metadata */}
+                <input type="hidden" name="access_key" value={WEB3FORMS_ACCESS_KEY} />
+                <input type="hidden" name="subject" value={`New Consultation Enquiry — ${formData.companyName || 'Website Visitor'}`} />
+                <input type="hidden" name="from_name" value="Analytics with Jatin Website" />
+
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#E3E8EF] pb-4">
                   <div>
                     <h3 className="text-xl font-bold text-[#14243A] font-['Manrope']">
@@ -605,34 +747,44 @@ Notice: We respond to commercial inquiries within 24 business hours.`;
                   </div>
                 </div>
 
-                {/* Error Banner */}
+                {/* Error / Activation Banner */}
                 {submitError && (
-                  <div className="p-4 bg-amber-50 border border-amber-300 rounded-lg text-xs text-amber-950 space-y-2">
+                  <div className="p-4 bg-amber-50 border border-amber-300 rounded-lg text-xs text-amber-950 space-y-2.5">
                     <div className="flex items-start gap-2.5">
                       <AlertCircle className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
                       <div className="leading-relaxed font-medium">
                         {submitError}
                       </div>
                     </div>
-                    <div className="flex items-center gap-3 pt-1">
+                    <div className="flex flex-wrap items-center gap-2.5 pt-1">
                       <button
                         type="button"
                         onClick={handleSubmit}
                         className="px-3 py-1.5 bg-amber-700 hover:bg-amber-800 text-white rounded text-[11px] font-semibold cursor-pointer transition-colors"
                       >
-                        Retry Transmission
+                        {needsActivation ? 'I Activated It — Retry Sending' : 'Retry Transmission'}
                       </button>
                       {pendingFallbackInquiry && (
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setSubmittedInquiry(pendingFallbackInquiry);
-                            setSubmitError(null);
-                          }}
-                          className="px-3 py-1.5 bg-white border border-amber-300 hover:bg-amber-100 text-amber-900 rounded text-[11px] font-semibold cursor-pointer transition-colors"
-                        >
-                          View Confirmation Summary ({pendingFallbackInquiry.id})
-                        </button>
+                        <>
+                          <a
+                            href={buildMailtoHref(pendingFallbackInquiry)}
+                            className="px-3 py-1.5 bg-[#14243A] hover:bg-[#203B57] text-white rounded text-[11px] font-semibold cursor-pointer transition-colors inline-flex items-center gap-1.5"
+                          >
+                            <Mail className="w-3.5 h-3.5 text-[#1B8A89]" />
+                            Send via Email App
+                          </a>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setDeliveryStatus('saved_only');
+                              setSubmittedInquiry(pendingFallbackInquiry);
+                              setSubmitError(null);
+                            }}
+                            className="px-3 py-1.5 bg-white border border-amber-300 hover:bg-amber-100 text-amber-900 rounded text-[11px] font-semibold cursor-pointer transition-colors"
+                          >
+                            View Saved Summary ({pendingFallbackInquiry.id})
+                          </button>
+                        </>
                       )}
                     </div>
                   </div>
@@ -641,7 +793,7 @@ Notice: We respond to commercial inquiries within 24 business hours.`;
                 {/* Honeypot field (hidden spam shield) */}
                 <input
                   type="text"
-                  name="_honeypot"
+                  name="botcheck"
                   value={formData._honeypot}
                   onChange={(e) => setFormData({ ...formData, _honeypot: e.target.value })}
                   style={{ display: 'none' }}
@@ -657,10 +809,15 @@ Notice: We respond to commercial inquiries within 24 business hours.`;
                     </label>
                     <input
                       type="text"
+                      name="name"
+                      required
                       disabled={isSubmitting}
                       placeholder="e.g. Rahul Verma"
                       value={formData.name}
-                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                      onChange={(e) => {
+                        setFormData({ ...formData, name: e.target.value });
+                        clearFieldError('name');
+                      }}
                       className={`w-full px-3 py-2 text-xs bg-[#F5F7FA] border rounded focus:outline-none focus:bg-white text-slate-900 transition-colors disabled:opacity-60 ${
                         errors.name ? 'border-rose-400 bg-rose-50/30' : 'border-[#E3E8EF] focus:border-[#1B8A89]'
                       }`}
@@ -675,10 +832,15 @@ Notice: We respond to commercial inquiries within 24 business hours.`;
                     </label>
                     <input
                       type="email"
+                      name="email"
+                      required
                       disabled={isSubmitting}
                       placeholder="e.g. rahul@company.com"
                       value={formData.businessEmail}
-                      onChange={(e) => setFormData({ ...formData, businessEmail: e.target.value })}
+                      onChange={(e) => {
+                        setFormData({ ...formData, businessEmail: e.target.value });
+                        clearFieldError('businessEmail');
+                      }}
                       className={`w-full px-3 py-2 text-xs bg-[#F5F7FA] border rounded focus:outline-none focus:bg-white text-slate-900 transition-colors disabled:opacity-60 ${
                         errors.businessEmail ? 'border-rose-400 bg-rose-50/30' : 'border-[#E3E8EF] focus:border-[#1B8A89]'
                       }`}
@@ -693,10 +855,15 @@ Notice: We respond to commercial inquiries within 24 business hours.`;
                     </label>
                     <input
                       type="tel"
+                      name="phone"
+                      required
                       disabled={isSubmitting}
                       placeholder="e.g. +91 9517340696"
                       value={formData.contactNumber}
-                      onChange={(e) => setFormData({ ...formData, contactNumber: e.target.value })}
+                      onChange={(e) => {
+                        setFormData({ ...formData, contactNumber: e.target.value });
+                        clearFieldError('contactNumber');
+                      }}
                       className={`w-full px-3 py-2 text-xs bg-[#F5F7FA] border rounded focus:outline-none focus:bg-white text-slate-900 transition-colors disabled:opacity-60 ${
                         errors.contactNumber ? 'border-rose-400 bg-rose-50/30' : 'border-[#E3E8EF] focus:border-[#1B8A89]'
                       }`}
@@ -711,10 +878,15 @@ Notice: We respond to commercial inquiries within 24 business hours.`;
                     </label>
                     <input
                       type="text"
+                      name="company"
+                      required
                       disabled={isSubmitting}
                       placeholder="e.g. Acme Health Foods"
                       value={formData.companyName}
-                      onChange={(e) => setFormData({ ...formData, companyName: e.target.value })}
+                      onChange={(e) => {
+                        setFormData({ ...formData, companyName: e.target.value });
+                        clearFieldError('companyName');
+                      }}
                       className={`w-full px-3 py-2 text-xs bg-[#F5F7FA] border rounded focus:outline-none focus:bg-white text-slate-900 transition-colors disabled:opacity-60 ${
                         errors.companyName ? 'border-rose-400 bg-rose-50/30' : 'border-[#E3E8EF] focus:border-[#1B8A89]'
                       }`}
@@ -729,6 +901,7 @@ Notice: We respond to commercial inquiries within 24 business hours.`;
                     </label>
                     <input
                       type="url"
+                      name="website"
                       disabled={isSubmitting}
                       placeholder="e.g. https://mycompany.com"
                       value={formData.website}
@@ -743,6 +916,7 @@ Notice: We respond to commercial inquiries within 24 business hours.`;
                       Client Category <span className="text-rose-500">*</span>
                     </label>
                     <select
+                      name="client_category"
                       disabled={isSubmitting}
                       value={formData.clientCategory}
                       onChange={(e) => setFormData({ ...formData, clientCategory: e.target.value as ConsultationInquiry['clientCategory'] })}
@@ -756,12 +930,13 @@ Notice: We respond to commercial inquiries within 24 business hours.`;
                   </div>
                 </div>
 
-                {/* Service of Interest (All 10 Services) */}
+                {/* Service of Interest (All 12 Services) */}
                 <div className="space-y-1">
                   <label className="text-xs font-semibold text-slate-700 block">
                     Service of Interest <span className="text-rose-500">*</span>
                   </label>
                   <select
+                    name="service"
                     disabled={isSubmitting}
                     value={formData.serviceOfInterest}
                     onChange={(e) => setFormData({ ...formData, serviceOfInterest: e.target.value })}
@@ -784,11 +959,16 @@ Notice: We respond to commercial inquiries within 24 business hours.`;
                     Primary Business Challenge & Goals <span className="text-rose-500">*</span>
                   </label>
                   <textarea
+                    name="message"
                     rows={4}
+                    required
                     disabled={isSubmitting}
                     placeholder="Briefly describe what challenges you are trying to solve (e.g. validating market demand for a new product, modeling contribution margins, resolving operational bottlenecks, or building executive dashboards)..."
                     value={formData.businessChallenge}
-                    onChange={(e) => setFormData({ ...formData, businessChallenge: e.target.value })}
+                    onChange={(e) => {
+                      setFormData({ ...formData, businessChallenge: e.target.value });
+                      clearFieldError('businessChallenge');
+                    }}
                     className={`w-full px-3 py-2 text-xs bg-[#F5F7FA] border rounded focus:outline-none focus:bg-white text-slate-900 transition-colors disabled:opacity-60 ${
                       errors.businessChallenge ? 'border-rose-400 bg-rose-50/30' : 'border-[#E3E8EF] focus:border-[#1B8A89]'
                     }`}
@@ -809,6 +989,7 @@ Notice: We respond to commercial inquiries within 24 business hours.`;
                       Expected Timeline
                     </label>
                     <select
+                      name="timeline"
                       disabled={isSubmitting}
                       value={formData.expectedTimeline}
                       onChange={(e) => setFormData({ ...formData, expectedTimeline: e.target.value })}
@@ -827,6 +1008,7 @@ Notice: We respond to commercial inquiries within 24 business hours.`;
                       Estimated Advisory Budget (Optional)
                     </label>
                     <select
+                      name="budget"
                       disabled={isSubmitting}
                       value={formData.budgetRange}
                       onChange={(e) => setFormData({ ...formData, budgetRange: e.target.value })}
@@ -848,7 +1030,10 @@ Notice: We respond to commercial inquiries within 24 business hours.`;
                       type="checkbox"
                       disabled={isSubmitting}
                       checked={formData.consent}
-                      onChange={(e) => setFormData({ ...formData, consent: e.target.checked })}
+                      onChange={(e) => {
+                        setFormData({ ...formData, consent: e.target.checked });
+                        clearFieldError('consent');
+                      }}
                       className="mt-0.5 rounded text-[#1B8A89] focus:ring-[#1B8A89] disabled:opacity-60"
                     />
                     <span className="text-xs text-slate-600 leading-normal">

@@ -3,6 +3,7 @@ import { PageRoute } from '../types';
 import { SERVICES_DATA } from '../data/servicesData';
 import { CASE_STUDIES_DATA } from '../data/caseStudiesData';
 import { Breadcrumb } from '../components/Breadcrumb';
+import { AppLink } from '../components/AppLink';
 import {
   Compass,
   ArrowRight,
@@ -21,11 +22,11 @@ interface ForStartupsPageProps {
 
 export const ForStartupsPage: React.FC<ForStartupsPageProps> = ({ onNavigate }) => {
   const startupServices = SERVICES_DATA.filter((s) =>
-    ['service-01', 'service-03', 'service-04', 'service-05', 'service-10'].includes(s.id)
+    ['service-01', 'service-03', 'service-04', 'service-05', 'service-10', 'service-11'].includes(s.id)
   );
 
   const startupCaseStudies = CASE_STUDIES_DATA.filter((cs) =>
-    ['the-kollektor', 'the-cinnamon-kitchen'].includes(cs.id)
+    ['pu-copper-mineral-water', 'the-kollektor', 'delhi-comic-con-2026', 'polkraft-analytics-pmp'].includes(cs.id)
   );
 
   return (
@@ -53,12 +54,13 @@ export const ForStartupsPage: React.FC<ForStartupsPageProps> = ({ onNavigate }) 
               From idea validation and business model architecture to zero-to-one operational roadmaps and go-to-market execution. We help entrepreneurs reduce venture risk, avoid capital misallocation, and make informed strategic choices.
             </p>
             <div className="pt-4 flex flex-wrap items-center gap-4">
-              <button
-                onClick={() => onNavigate('contact')}
-                className="px-6 py-3 bg-[#1B8A89] hover:bg-[#167271] text-white text-xs sm:text-sm font-semibold uppercase tracking-wider rounded transition-all shadow-md cursor-pointer"
+              <AppLink
+                page="contact"
+                onNavigate={onNavigate}
+                className="px-6 py-3 bg-[#1B8A89] hover:bg-[#167271] text-white text-xs sm:text-sm font-semibold uppercase tracking-wider rounded transition-all shadow-md cursor-pointer inline-block"
               >
                 Book a Startup Consultation
-              </button>
+              </AppLink>
             </div>
           </div>
         </div>
@@ -215,13 +217,15 @@ export const ForStartupsPage: React.FC<ForStartupsPageProps> = ({ onNavigate }) 
                   </p>
                 </div>
                 <div className="pt-5 mt-4 border-t border-[#E3E8EF]">
-                  <button
-                    onClick={() => onNavigate('service-detail', srv.slug)}
+                  <AppLink
+                    page="service-detail"
+                    slug={srv.slug}
+                    onNavigate={onNavigate}
                     className="text-xs font-semibold text-[#14243A] hover:text-[#1B8A89] flex items-center justify-between w-full cursor-pointer"
                   >
                     <span>{srv.ctaText}</span>
                     <ArrowRight className="w-3.5 h-3.5 text-[#1B8A89]" />
-                  </button>
+                  </AppLink>
                 </div>
               </div>
             ))}
@@ -269,13 +273,15 @@ export const ForStartupsPage: React.FC<ForStartupsPageProps> = ({ onNavigate }) 
                 </div>
 
                 <div className="pt-6 mt-6 border-t border-[#E3E8EF]">
-                  <button
-                    onClick={() => onNavigate('case-study-detail', cs.slug)}
+                  <AppLink
+                    page="case-study-detail"
+                    slug={cs.slug}
+                    onNavigate={onNavigate}
                     className="text-xs font-semibold text-[#14243A] hover:text-[#1B8A89] flex items-center gap-1.5 cursor-pointer"
                   >
                     <span>Read Full Case Study</span>
                     <ArrowRight className="w-3.5 h-3.5 text-[#1B8A89]" />
-                  </button>
+                  </AppLink>
                 </div>
               </div>
             ))}
@@ -296,12 +302,13 @@ export const ForStartupsPage: React.FC<ForStartupsPageProps> = ({ onNavigate }) 
             Schedule an initial 30-minute founder diagnostic. We review your core assumptions, discuss target customer demand signals, and outline a structured roadmap.
           </p>
           <div className="pt-2">
-            <button
-              onClick={() => onNavigate('contact')}
-              className="px-8 py-3.5 bg-[#1B8A89] hover:bg-[#167271] text-white text-xs sm:text-sm font-semibold uppercase tracking-wider rounded transition-all shadow-md cursor-pointer"
+            <AppLink
+              page="contact"
+              onNavigate={onNavigate}
+              className="inline-block px-8 py-3.5 bg-[#1B8A89] hover:bg-[#167271] text-white text-xs sm:text-sm font-semibold uppercase tracking-wider rounded transition-all shadow-md cursor-pointer"
             >
               Book a Startup Consultation
-            </button>
+            </AppLink>
           </div>
           <p className="text-xs text-slate-400 pt-4">
             Notice: Analytics with Jatin provides strategic, analytical, and operational business planning. We do not guarantee venture capital funding or specific commercial outcomes.

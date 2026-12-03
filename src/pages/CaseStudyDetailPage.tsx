@@ -3,6 +3,7 @@ import { PageRoute } from '../types';
 import { CASE_STUDIES_DATA } from '../data/caseStudiesData';
 import { SERVICES_DATA } from '../data/servicesData';
 import { Breadcrumb } from '../components/Breadcrumb';
+import { AppLink } from '../components/AppLink';
 import {
   ArrowLeft,
   ArrowRight,
@@ -24,7 +25,7 @@ interface CaseStudyDetailPageProps {
 }
 
 export const CaseStudyDetailPage: React.FC<CaseStudyDetailPageProps> = ({ slug, onNavigate }) => {
-  const caseStudy = CASE_STUDIES_DATA.find((c) => c.slug === slug) || CASE_STUDIES_DATA[0];
+  const caseStudy = CASE_STUDIES_DATA.find((c) => c.slug === slug || c.id === slug) || CASE_STUDIES_DATA[0];
 
   const relatedServices = SERVICES_DATA.filter((s) =>
     caseStudy.relatedServiceIds.includes(s.slug)
@@ -73,12 +74,13 @@ export const CaseStudyDetailPage: React.FC<CaseStudyDetailPageProps> = ({ slug, 
             </p>
 
             <div className="pt-2 flex items-center gap-4">
-              <button
-                onClick={() => onNavigate('portfolio')}
+              <AppLink
+                page="portfolio"
+                onNavigate={onNavigate}
                 className="text-xs font-semibold uppercase tracking-wider text-slate-300 hover:text-white flex items-center gap-1.5 transition-colors cursor-pointer"
               >
                 <ArrowLeft className="w-3.5 h-3.5" /> Back to Case Studies
-              </button>
+              </AppLink>
             </div>
 
           </div>
@@ -100,7 +102,7 @@ export const CaseStudyDetailPage: React.FC<CaseStudyDetailPageProps> = ({ slug, 
               <h2 className="text-xl font-bold text-[#14243A] font-['Manrope']">
                 Project Overview
               </h2>
-              <p className="text-sm text-[#344054] leading-relaxed">
+              <p className="text-sm text-[#344054] leading-relaxed whitespace-pre-line">
                 {caseStudy.overview}
               </p>
             </div>
@@ -114,7 +116,7 @@ export const CaseStudyDetailPage: React.FC<CaseStudyDetailPageProps> = ({ slug, 
                 <h2 className="text-xl font-bold text-[#14243A] font-['Manrope'] mt-1">
                   Commercial & Industry Context
                 </h2>
-                <p className="text-sm text-[#344054] leading-relaxed mt-2">
+                <p className="text-sm text-[#344054] leading-relaxed mt-2 whitespace-pre-line">
                   {caseStudy.businessContext}
                 </p>
               </div>
@@ -126,7 +128,7 @@ export const CaseStudyDetailPage: React.FC<CaseStudyDetailPageProps> = ({ slug, 
                 <h3 className="text-lg font-bold text-[#14243A] font-['Manrope'] mt-1">
                   Core Business Friction
                 </h3>
-                <div className="p-4 bg-amber-50/60 border border-amber-200/60 rounded text-xs text-amber-950 mt-2 leading-relaxed">
+                <div className="p-4 bg-amber-50/60 border border-amber-200/60 rounded text-xs text-amber-950 mt-2 leading-relaxed whitespace-pre-line">
                   {caseStudy.problemStatement}
                 </div>
               </div>
@@ -158,7 +160,7 @@ export const CaseStudyDetailPage: React.FC<CaseStudyDetailPageProps> = ({ slug, 
               <h2 className="text-xl font-bold text-[#14243A] font-['Manrope']">
                 Consultancy Mandate & Responsibilities
               </h2>
-              <p className="text-sm text-[#344054] leading-relaxed">
+              <p className="text-sm text-[#344054] leading-relaxed whitespace-pre-line">
                 {caseStudy.roleAndContribution}
               </p>
             </div>
@@ -172,7 +174,7 @@ export const CaseStudyDetailPage: React.FC<CaseStudyDetailPageProps> = ({ slug, 
                 <h2 className="text-xl font-bold text-[#14243A] font-['Manrope'] mt-1">
                   Methodological Framework
                 </h2>
-                <p className="text-sm text-[#344054] leading-relaxed mt-2">
+                <p className="text-sm text-[#344054] leading-relaxed mt-2 whitespace-pre-line">
                   {caseStudy.researchAndAnalyticalApproach}
                 </p>
               </div>
@@ -268,13 +270,13 @@ export const CaseStudyDetailPage: React.FC<CaseStudyDetailPageProps> = ({ slug, 
               </div>
             </div>
 
-            {/* 12. Verified Outcomes */}
+            {/* 12. Verified Outcomes & Operating Context */}
             <div className="bg-white border border-[#E3E8EF] rounded-lg p-7 shadow-xs space-y-4">
               <div className="text-xs font-mono font-bold text-emerald-700">
-                12. VERIFIED OUTCOMES
+                12. VERIFIED OUTCOMES & OPERATING CONTEXT
               </div>
               <h2 className="text-xl font-bold text-[#14243A] font-['Manrope']">
-                Verified Business Impact & Evidence
+                Verified Business Scale, Impact & Operating Context
               </h2>
               <div className="space-y-2.5">
                 {caseStudy.verifiedOutcomes.map((out, oIdx) => (
@@ -338,14 +340,16 @@ export const CaseStudyDetailPage: React.FC<CaseStudyDetailPageProps> = ({ slug, 
                   </div>
                   <div className="space-y-1.5">
                     {relatedServices.map((srv) => (
-                      <button
+                      <AppLink
                         key={srv.id}
-                        onClick={() => onNavigate('service-detail', srv.slug)}
+                        page="service-detail"
+                        slug={srv.slug}
+                        onNavigate={onNavigate}
                         className="text-left text-xs text-[#14243A] hover:text-[#1B8A89] flex items-center gap-1.5 w-full cursor-pointer py-1"
                       >
                         <span className="font-mono text-[#1B8A89] text-[11px]">{srv.number}.</span>
                         <span className="truncate">{srv.title}</span>
-                      </button>
+                      </AppLink>
                     ))}
                   </div>
                 </div>
@@ -353,12 +357,14 @@ export const CaseStudyDetailPage: React.FC<CaseStudyDetailPageProps> = ({ slug, 
 
               {/* Booking Button */}
               <div className="pt-2">
-                <button
-                  onClick={() => onNavigate('contact', caseStudy.title)}
-                  className="w-full py-3 bg-[#1B8A89] hover:bg-[#167271] text-white text-xs font-semibold uppercase tracking-wider rounded transition-colors shadow-xs cursor-pointer text-center"
+                <AppLink
+                  page="contact"
+                  slug={caseStudy.title}
+                  onNavigate={onNavigate}
+                  className="block w-full py-3 bg-[#1B8A89] hover:bg-[#167271] text-white text-xs font-semibold uppercase tracking-wider rounded transition-colors shadow-xs cursor-pointer text-center"
                 >
                   Discuss a Similar Project
-                </button>
+                </AppLink>
               </div>
 
               <div className="p-3 bg-slate-50 border border-[#E3E8EF] rounded text-[11px] text-slate-500 leading-normal">

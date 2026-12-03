@@ -488,67 +488,466 @@ export const CASE_STUDIES_DATA: CaseStudyItem[] = [
   // Category B: Startup & Business Engagements
   // -------------------------------------------------------------
   {
-    id: 'the-kollektor',
-    slug: 'the-kollektor-luxury-commerce',
-    title: 'The Kollektor: Zero-to-One Launch & Commercial Architecture',
-    clientOrTopic: 'The Kollektor (Curated Luxury & Collectibles Commerce)',
+    id: 'pvc-electrical-wire',
+    slug: 'pvc-electrical-wire-business-process-transformation',
+    title: 'PVC Electrical Wire Manufacturing: Business Process Transformation',
+    clientOrTopic: 'PVC Electrical Wire & Conduit Manufacturing (Commercial Transformation)',
     category: 'Startup & Business Engagements',
-    projectNature: 'Independent Consulting Engagement',
-    industry: 'Luxury Retail, Art & Premium Collectibles',
-    duration: 'Multi-Month Advisory & Execution Engagement',
-    summary: 'Comprehensive 0-to-1 strategic engagement structuring commercial viability, vendor consignment terms, high-AOV customer acquisition funnels, and operational launch roadmaps for a luxury marketplace.',
-    overview: 'An end-to-end consulting partnership guiding The Kollektor from initial founder concept through commercial modeling, vendor partnership structuring, digital launch roadmap, and go-to-market execution.',
-    businessContext: 'The market for curated luxury design objects and high-end collectibles requires exceptional trust, authentication guarantees, and white-glove logistics. The founder needed a structured commercial framework to turn a passion for luxury curatorship into a scalable venture.',
-    problemStatement: 'The venture lacked a formalized operational blueprint, pricing consignment model, vendor onboarding SOPs, and phased go-to-market plan to attract ultra-high-net-worth buyers.',
+    projectNature: 'Commercial Manufacturing Engagement',
+    industry: 'Electrical Wire Manufacturing',
+    duration: 'January 2024 – March 2026',
+    summary: 'A business transformation initiative focused on shifting a PVC electrical wire manufacturing business from traditional B2C and open-market sales towards a structured B2B model serving builders, contractors, and project-based buyers.',
+    overview: 'A business transformation initiative focused on shifting a PVC electrical wire manufacturing business from traditional B2C and open-market sales towards a more structured B2B model serving builders, contractors and project-based buyers.\n\nThe work involved understanding customer requirements, coordinating production planning, managing raw-material availability, structuring commercial terms and improving the order-to-payment workflow.',
+    businessContext: 'The electrical wire manufacturing business operated in a competitive market where raw-material prices, particularly copper, directly influenced production costs and margins.\n\nThe business needed a more structured approach to customer acquisition, production planning and payment management to serve larger B2B requirements.',
+    problemStatement: 'The traditional open-market approach created challenges in demand visibility, production planning, working-capital management and payment-cycle coordination.\n\nA more organised B2B operating model was needed to connect confirmed customer orders with raw-material planning, production capacity, delivery commitments and financial control.',
     objectives: [
-      'Structure the core commercial business model and consignment revenue sharing architecture.',
-      'Develop zero-to-one operational requirements and milestone roadmap for digital platform launch.',
-      'Create vendor qualification frameworks and standard operating procedures (SOPs).',
-      'Formulate a targeted Go-To-Market strategy tailored for high-ticket art and collectible buyers.'
+      'Transition from B2C/open-market selling towards B2B customer relationships.',
+      'Build relationships with builders and contractors.',
+      'Align production with confirmed customer demand.',
+      'Improve raw-material and resource planning.',
+      'Establish structured commercial terms and staged payments.',
+      'Improve coordination between operations and finance.'
     ],
-    roleAndContribution: 'Lead Business Strategy & Operations Consultant. Partnered directly with the founder to design commercial terms, author the business plan, structure operating workflows, and track execution milestones.',
-    researchAndAnalyticalApproach: 'Benchmarked international luxury consignment platforms (1stDibs, Artsy, The RealReal) alongside local high-end gallery economics. Mapped customer buying psychology, authentication protocols, and escrow financial flows.',
+    roleAndContribution: 'Operational Business Consultant & Project Coordinator across B2B business development, customer coordination, operational planning and commercial processes. Coordinated customer requirements with production resources, cost estimates, delivery schedules and payment milestones to drive the B2B transformation.',
+    researchAndAnalyticalApproach: 'Evaluated customer requirements, project demand, raw-material availability, production capacity and payment feasibility before proceeding with orders.\n\nThe operating workflow followed: Client/Site Inspection → Raw-Material & Resource Check → Operations Budget → Finance Review → Staged Payments → Production & Delivery.',
     workPerformed: [
-      'Developed the complete Zero-to-One Business Plan detailing market sizing, revenue mechanics, and 12-month capital deployment.',
-      'Structured a tiered consignment commission model (15% - 28%) balancing seller retention with platform gross margin.',
-      'Authored vendor onboarding SOPs, item condition grading standards, and provenance verification protocols.',
-      'Designed the multi-phase launch roadmap (Private Preview -> Curated Drop -> Public Flagship).',
-      'Established executive KPI tracking frameworks covering Gross Merchandise Value (GMV), Seller Acquisition Cost, and Inventory Turn Velocity.'
+      'Supported the transition from open-market B2C selling towards B2B relationships.',
+      'Coordinated with builders, contractors and project-based customers.',
+      'Assessed site and client requirements before order planning.',
+      'Reviewed raw-material and resource availability.',
+      'Coordinated operational budgets with finance review.',
+      'Helped structure staged payment terms: 20% advance, 30% during order preparation, 30% at delivery, and 20% after 15–45 days.',
+      'Worked with a 4% commission/discount mechanism in the commercial arrangement.',
+      'Supported production planning around confirmed demand.'
     ],
     toolsAndMethodology: [
-      'Business Model Canvas & Unit Economics Financial Modeling',
-      'Standard Operating Procedure (SOP) Development Framework',
-      'Go-To-Market (GTM) Phased Launch Roadmapping',
-      'RACI Ownership & Milestone Tracking System'
+      'B2B Business Development',
+      'Customer and Project Coordination',
+      'Production & Resource Planning',
+      'Order-to-Delivery Workflow',
+      'Operations Budgeting',
+      'Payment Milestone Structuring',
+      'Commercial Negotiation'
     ],
     keyFindings: [
-      'Consignment inventory requires strict quality and provenance filtering; accepting uncurated inventory dilutes luxury brand prestige and increases buyer hesitation.',
-      'High-AOV transactions (> 150,000 INR) require personal concierge checkout assistance rather than anonymous automated shopping carts.',
-      'Sellers prioritize transparency and rapid payout schedules over raw platform size when choosing where to consign rare pieces.'
+      'Production planning becomes more predictable when aligned with confirmed B2B demand rather than speculative open-market inventory.',
+      'Raw-material availability and pricing have a direct impact on production feasibility and commercial margins.',
+      'Staged payments help coordinate working capital with order preparation, delivery and post-delivery collections.'
     ],
     recommendations: [
-      'Incorporate a private concierge advisory channel (WhatsApp Executive Liaison) for orders exceeding luxury price thresholds.',
-      'Implement a strict 7-point authenticity and condition grading certification for every listed collectible.',
-      'Structure exclusive drop calendars to generate scarcity and anticipation among private collectors.'
+      'Prioritise confirmed B2B orders when planning production.',
+      'Maintain stronger coordination between sales, operations and finance.',
+      'Review raw-material costs before finalising commercial commitments.',
+      'Use milestone-based payment terms to manage working-capital exposure.',
+      'Build repeat business through builder and contractor relationships.'
     ],
     deliverables: [
-      'Complete Master Business Plan & Commercial Model',
-      'Tiered Consignment Pricing & Commission Schedule',
-      'Vendor Onboarding & Quality Verification SOP Manual',
-      'Go-To-Market Strategy & Launch Milestones Tracker',
-      'Executive Leadership KPI Dashboard'
+      'B2B customer and project coordination process',
+      'Order assessment and resource-check workflow',
+      'Operations budgeting and finance-review sequence',
+      'Staged payment structure',
+      'Production planning aligned with customer demand'
     ],
     verifiedOutcomes: [
-      'Successfully structured the full commercial foundation, transitioning from conceptual idea to launch-ready business enterprise.',
-      'Established standardized vendor agreement contracts adopted across initial consignment partner roster.',
-      'Clarified operating cash flow cycles, avoiding premature capital allocation to physical showroom leases.',
-      'Note: Verified independent advisory and business planning engagement.'
+      'During the period of involvement, the business operated with reported figures of: approximately 3,000–4,000 kg monthly production; approximately 200–250 clients; exposure to 180+ projects across Delhi-NCR; and approximately 15–18 operating days per month.',
+      'Note: These figures describe the business operating context and should not be interpreted as individually generated results.'
     ],
     learnings: [
-      'In high-ticket luxury commerce, operational trust mechanisms and friction-free concierge support are far more decisive than discount marketing.',
-      'A structured 0-to-1 operational roadmap prevents founders from getting lost in tactical weeds during early development.'
+      'Manufacturing is not only about production capacity. It requires coordination between demand, raw materials, working capital, commercial commitments and delivery.',
+      'The B2B transition provided practical exposure to how operational discipline and customer relationships influence manufacturing business sustainability.'
     ],
-    relatedServiceIds: ['startup-idea-validation', 'business-model-pricing-strategy', 'zero-to-one-business-planning', 'go-to-market-strategy', 'ongoing-founder-advisory']
+    relatedServiceIds: ['business-operations-process-improvement', 'business-model-pricing-strategy', 'zero-to-one-business-planning']
+  },
+  {
+    id: 'polkraft-analytics-pmp',
+    slug: 'polkraft-analytics-political-technology-analysis',
+    title: 'Polkraft Analytics (PMP): Political Technology & Business Analysis',
+    clientOrTopic: 'Polkraft Analytics (Political Technology / Election Management)',
+    category: 'Startup & Business Engagements',
+    projectNature: 'Startup Project Engagement',
+    industry: 'Political Technology / Election Management',
+    duration: 'Startup Project Engagement',
+    summary: 'Business analysis and product research contribution for an early-stage political technology initiative, translating election-management and ground-coordination workflows into structured platform requirements and CRM-style specifications.',
+    overview: 'Contributed to an early-stage political technology initiative focused on developing a digital platform for election management, political research and constituency-level coordination.\n\nThe work involved political research, business analysis, documentation and understanding how operational requirements could be organised into a structured portal and CRM-style system.',
+    businessContext: 'Political campaigns involve multiple stakeholders, large volumes of constituency information, ground-level coordination and time-sensitive decisions.\n\nThe project explored how a centralised digital platform could support election-related operations through structured information, workflows and management capabilities.',
+    problemStatement: 'Political operations can involve fragmented information, manual coordination and difficulty tracking constituency-level activities.\n\nThe proposed platform needed a clearer understanding of user requirements, operational workflows and the business processes that a digital system would support.',
+    objectives: [
+      'Understand election-management workflows.',
+      'Research political and constituency-level information.',
+      'Identify business requirements for a political technology platform.',
+      'Organise portal and CRM-related functional requirements.',
+      'Document business processes and user workflows.'
+    ],
+    roleAndContribution: 'Contributed to the early-stage project through political research, preparation of analytical reports and business documentation. The role involved translating operational ideas into structured requirements and helping organise the proposed portal\'s workflow and CRM direction.',
+    researchAndAnalyticalApproach: 'The work included political and constituency-level research, information gathering and analysis of operational requirements. The focus was on understanding how election-related activities could be represented through structured data, workflows and management processes.',
+    workPerformed: [
+      'Prepared political research reports.',
+      'Conducted constituency and political information research.',
+      'Explored election-management portal requirements.',
+      'Worked on business requirements and BRD-related documentation.',
+      'Helped structure CRM-related workflows and operational requirements.',
+      'Examined how political information and campaign activities could be organised within a centralised platform.'
+    ],
+    toolsAndMethodology: [
+      'Business Requirements Documentation (BRD)',
+      'Business Process Analysis',
+      'Political & Constituency Research',
+      'Workflow Structuring',
+      'CRM Requirement Mapping',
+      'Stakeholder and Operational Requirement Analysis'
+    ],
+    keyFindings: [
+      'Political operations require structured information to support constituency-level visibility and coordination.',
+      'A political technology platform needs to reflect actual campaign workflows rather than operate only as a data repository.',
+      'CRM and workflow requirements need to be aligned with the operational needs of the people managing election activities.'
+    ],
+    recommendations: [
+      'Organise political information through structured data categories.',
+      'Map campaign workflows before defining platform functionality.',
+      'Separate user requirements according to operational responsibilities.',
+      'Design CRM workflows around practical election-management activities.'
+    ],
+    deliverables: [
+      'Political research reports',
+      'Business requirements documentation contributions',
+      'Portal and CRM workflow requirements',
+      'Business process and operational analysis'
+    ],
+    verifiedOutcomes: [
+      'Jatin contributed to the research and business-analysis groundwork of an early-stage political technology initiative.',
+      'The work provided exposure to translating a business concept into operational requirements and product documentation.',
+      'Note: This case study represents project contributions and early-stage analysis. It does not claim that the proposed platform was fully launched or commercially deployed.'
+    ],
+    learnings: [
+      'A technology product must be designed around the real operational problems of its users. In political technology, understanding campaign processes and stakeholder requirements is as important as defining software functionality.'
+    ],
+    relatedServiceIds: ['market-research-competitive-analysis', 'startup-idea-validation', 'business-operations-process-improvement']
+  },
+  {
+    id: 'the-kollektor',
+    slug: 'the-kollektor-event-operations-process-planning',
+    title: 'The Kollektor: Event Operations & Process Planning',
+    clientOrTopic: 'The Kollektor (Luxury Retail, Art & Premium Collectibles)',
+    category: 'Startup & Business Engagements',
+    projectNature: 'Recruitment Assignment / Evaluation Project',
+    industry: 'Luxury Retail, Art & Premium Collectibles',
+    duration: 'Selection-Stage Assignment',
+    summary: 'A business planning assignment analysing operational requirements, execution priorities, and a structured 30-day action plan for a luxury retail and curated collectibles venture.',
+    overview: 'A business planning assignment focused on analysing operational requirements and developing a structured execution approach for The Kollektor, a luxury retail and collectibles venture.\n\nThe assignment involved organising business priorities, evaluating execution requirements and presenting a practical 30-day action plan.',
+    businessContext: 'Luxury retail and premium collectibles require careful coordination across customer experience, vendor relationships, inventory handling and event or commercial operations.\n\nAn early-stage business needs clearly defined priorities and operational responsibilities to translate its commercial concept into executable activities.',
+    problemStatement: 'The assignment required a structured approach to organising business activities and identifying execution priorities.\n\nThe key challenge was to convert a broad business objective into a practical operational plan with clear priorities and timelines.',
+    objectives: [
+      'Understand the business and its operating requirements.',
+      'Identify key operational priorities.',
+      'Organise activities into an execution sequence.',
+      'Develop a practical 30-day action plan.',
+      'Present a structured approach to business execution.'
+    ],
+    roleAndContribution: 'Prepared and presented a business assignment during the recruitment process. The work demonstrated structured thinking, business research, operational planning and the ability to convert a business problem into an execution roadmap.',
+    researchAndAnalyticalApproach: 'Approached the assignment through business problem breakdown, priority identification and timeline-based execution planning. The emphasis was on connecting operational requirements with practical activities and a defined sequence of implementation.',
+    workPerformed: [
+      'Analysed the business problem presented in the assignment.',
+      'Identified key execution priorities.',
+      'Structured activities into a 30-day action plan.',
+      'Organised operational tasks into a practical sequence.',
+      'Presented the proposed execution approach.'
+    ],
+    toolsAndMethodology: [
+      'Business Problem Analysis',
+      'Priority-Based Planning',
+      '30-Day Execution Roadmap',
+      'Operational Task Structuring',
+      'Timeline-Based Planning'
+    ],
+    keyFindings: [
+      'Early-stage business execution benefits from breaking broad objectives into smaller operational priorities.',
+      'A timeline-based plan makes ownership and sequencing easier to communicate.',
+      'Operational planning needs to account for practical execution constraints rather than focus only on high-level ideas.'
+    ],
+    recommendations: [
+      'Prioritise activities based on business urgency and dependencies.',
+      'Break execution into manageable milestones.',
+      'Establish clear responsibilities for operational tasks.',
+      'Review progress against the proposed timeline.'
+    ],
+    deliverables: [
+      'Business analysis and problem breakdown',
+      'Priority-based operational plan',
+      'Proposed 30-day execution roadmap'
+    ],
+    verifiedOutcomes: [
+      'Jatin progressed through the recruitment process and completed the business assignment.',
+      'The Kollektor later selected another candidate whose experience and approach were considered a closer fit. The company acknowledged the effort and dedication demonstrated in the assignment.',
+      'Note: This case study documents a recruitment-stage assignment, not a multi-month independent consulting engagement or a claim of implemented business transformation.'
+    ],
+    learnings: [
+      'A strong business plan must be practical, prioritised and executable. A clear roadmap helps communicate how a business objective can be converted into operational action.'
+    ],
+    relatedServiceIds: ['zero-to-one-business-planning', 'business-operations-process-improvement']
+  },
+  {
+    id: 'pu-copper-mineral-water',
+    slug: 'pu-copper-mineral-water-gtm-strategy',
+    title: 'PU Copper Mineral Water: Market Research & Go-to-Market Strategy',
+    clientOrTopic: 'PU Copper (Packaged Drinking Water & Hospitality Private-Label)',
+    category: 'Startup & Business Engagements',
+    projectNature: 'Concept & Strategic Involvement',
+    industry: 'Packaged Drinking Water / Hospitality',
+    duration: 'Strategic Business Initiative',
+    summary: 'Originated the business concept and commercial architecture for premium customized private-label bottled water for luxury hotels, along with international export opportunity analysis for Himalayan Dhara water.',
+    overview: 'A business initiative exploring opportunities in premium packaged drinking water, with a focus on customised private-label water bottles for hotels and an international-market opportunity for bottled water.\n\nThe concept involved developing commercial offerings, evaluating customer demand and structuring an initial go-to-market approach.',
+    businessContext: 'Hotels and hospitality businesses require branded products that align with their identity and customer experience. Customised bottled water offers a potential B2B opportunity by allowing hotels to provide their own branded water without independently building a manufacturing operation. A second business direction explored taking Himalayan Dhara water into international markets.',
+    problemStatement: 'The opportunity was to create a commercial model around customised hotel water bottles while testing whether customers would commit to an initial order before production. The business needed a clear product proposition, pricing structure and demand-validation approach.',
+    objectives: [
+      'Explore the hotel private-label water segment.',
+      'Develop a commercial offer for hospitality customers.',
+      'Define initial design and order pricing.',
+      'Validate customer interest through early commitments.',
+      'Explore international-market potential for Himalayan Dhara water.',
+      'Develop a practical initial go-to-market direction.'
+    ],
+    roleAndContribution: 'Jatin originated the PU Copper business concept and contributed to the initial commercial direction and opportunity development. The operating responsibilities were subsequently delegated to other partners. Jatin\'s later involvement was described as a sleeping-partner arrangement, rather than day-to-day operational management.',
+    researchAndAnalyticalApproach: 'The concept explored two commercial directions: Model A – Hotel Private-Label Bottled Water (a customised bottle offering for five-star and seven-star hotels, with a design fee and initial order commitment); and Model B – International Water Market (an opportunity to position Himalayan Dhara water for international markets, including Australia, Canada, Germany and the UAE).',
+    workPerformed: [
+      'Originated the business concept and explored its commercial potential.',
+      'Developed the hotel private-label business direction.',
+      'Structured an initial pricing proposition: ₹30,000 design fee and ₹1,00,000 first-order value.',
+      'Explored the hospitality partner market, with a reported network of 250+ potential hotel partners.',
+      'Worked around early customer interest and order commitments.',
+      'Explored the international-market proposition for Himalayan Dhara water.',
+      'Delegated ongoing business handling to the operating partners.'
+    ],
+    toolsAndMethodology: [
+      'Market Opportunity Assessment',
+      'B2B Customer Research',
+      'Private-Label Business Model',
+      'Product Positioning',
+      'Pricing & Commercial Structuring',
+      'Early Demand Validation',
+      'Go-to-Market Planning'
+    ],
+    keyFindings: [
+      'A private-label proposition allows hospitality businesses to differentiate a routine product through their own brand identity.',
+      'A defined design fee and initial order value create a clearer commercial commitment than an open-ended product discussion.',
+      'Early customer commitments can provide useful demand signals before production capacity is expanded.'
+    ],
+    recommendations: [
+      'Focus initial customer acquisition on hotels and hospitality businesses.',
+      'Clearly communicate customisation, design and order economics.',
+      'Validate confirmed demand before committing to larger production capacity.',
+      'Develop a separate market-entry strategy for international bottled-water opportunities.'
+    ],
+    deliverables: [
+      'Hotel private-label business concept',
+      'Initial pricing and order structure',
+      'Hospitality customer proposition',
+      'International-market opportunity direction',
+      'Initial go-to-market approach'
+    ],
+    verifiedOutcomes: [
+      'The project recorded reported early traction: 283 customers, approximately ₹1.30 lakh in payments received, and initial production planning based on an expected 100–150 customer requirement.',
+      'Production capacity was subsequently planned for expansion following higher-than-expected demand.',
+      'Note: These figures represent the reported early-stage commercial position. They should not be presented as completed manufacturing output or recurring revenue.'
+    ],
+    learnings: [
+      'A business concept becomes more credible when customer interest turns into measurable commercial commitments.',
+      'The initiative provided exposure to private-label positioning, B2B customer acquisition, pricing, early demand validation and the distinction between originating a business and managing its daily operations.'
+    ],
+    relatedServiceIds: ['market-research-competitive-analysis', 'business-model-pricing-strategy', 'go-to-market-strategy', 'startup-idea-validation']
+  },
+  {
+    id: 'delhi-comic-con-2026',
+    slug: 'delhi-comic-con-retail-operations-planning',
+    title: 'Delhi Comic-Con 2026: Retail Business & Commercial Operations Planning',
+    clientOrTopic: 'Delhi Comic-Con 2026 (Commercial Stall & Retail Operations Planning)',
+    category: 'Startup & Business Engagements',
+    projectNature: 'Commercial Planning Project',
+    industry: 'Events, Entertainment & Retail',
+    duration: 'Commercial Planning Project',
+    summary: 'Commercial model evaluation and operational planning for a proposed retail stall at Delhi Comic-Con 2026, analyzing stall economics, budget structures, audience demand, and inventory readiness.',
+    overview: 'A retail business planning initiative focused on evaluating a commercial stall opportunity at Delhi Comic-Con 2026.\n\nThe work involved considering the commercial model, retail opportunity, customer-facing operations and the financial requirements associated with participating in a large-scale entertainment event.',
+    businessContext: 'Comic and pop-culture events bring together audiences with strong interests in collectibles, merchandise and themed products.\n\nFor a retail participant, the commercial opportunity depends on product selection, stall economics, expected customer demand, inventory planning and event-day execution.',
+    problemStatement: 'A retail event opportunity needs to be evaluated beyond the stall fee.\n\nThe business must understand the potential commercial return, product and inventory requirements, customer engagement approach and operating costs before committing resources.',
+    objectives: [
+      'Evaluate the retail opportunity at Delhi Comic-Con 2026.',
+      'Structure a commercial model for the proposed stall.',
+      'Understand the financial requirements of participation.',
+      'Consider product and inventory planning.',
+      'Organise the customer-facing retail operations.',
+      'Develop an execution approach for the event.'
+    ],
+    roleAndContribution: 'Contributed to the business-planning direction for a proposed retail opportunity. The scope focused on commercial evaluation and operational planning. Actual event participation, sales and post-event results should only be claimed if separately evidenced.',
+    researchAndAnalyticalApproach: 'The planning approach considered the relationship between event participation costs, product economics, customer demand and retail execution. The proposed commercial model was evaluated as a business opportunity rather than treating event participation as a standalone marketing activity.',
+    workPerformed: [
+      'Evaluated the proposed retail-stall opportunity.',
+      'Considered a commercial model with an estimated ₹2.5 lakh stall-related budget.',
+      'Examined the relationship between event costs and potential retail sales.',
+      'Considered inventory and product requirements.',
+      'Structured the commercial and operational planning direction.',
+      'Considered customer-facing retail execution requirements.'
+    ],
+    toolsAndMethodology: [
+      'Retail Business Model Analysis',
+      'Commercial Cost Assessment',
+      'Event Opportunity Evaluation',
+      'Inventory Planning',
+      'Customer Experience Planning',
+      'Operational Requirement Mapping'
+    ],
+    keyFindings: [
+      'Event retail economics need to account for participation costs, inventory and operating expenses before estimating profitability.',
+      'Product selection needs to reflect the audience profile and buying interests of the event.',
+      'Customer-facing operations and inventory readiness are important to converting event footfall into sales.'
+    ],
+    recommendations: [
+      'Establish a clear break-even sales target before participation.',
+      'Align inventory with the expected audience and product demand.',
+      'Plan staffing and customer-facing processes in advance.',
+      'Track sales and inventory movement during the event.',
+      'Evaluate the final commercial performance against the original budget.'
+    ],
+    deliverables: [
+      'Proposed retail commercial model',
+      'Stall opportunity assessment',
+      'Preliminary budget considerations',
+      'Retail operations planning direction',
+      'Inventory and customer-experience considerations'
+    ],
+    verifiedOutcomes: [
+      'The work represents commercial and operational planning for a proposed Delhi Comic-Con 2026 retail opportunity.',
+      'Note: No completed event sales, realised profit or executed stall outcomes are claimed here.'
+    ],
+    learnings: [
+      'Event-based retail requires a balance between audience understanding, product-market fit, cost control and execution readiness.',
+      'A commercially attractive event is not automatically a profitable one; the economics need to be evaluated before committing capital.'
+    ],
+    relatedServiceIds: ['financial-feasibility-modelling', 'business-model-pricing-strategy', 'business-operations-process-improvement']
+  },
+  {
+    id: 'refynd-labs',
+    slug: 'refynd-labs-freight-forwarding-business-research',
+    title: 'Refynd Labs: Freight Forwarding Business Research',
+    clientOrTopic: 'Refynd Labs (Freight Forwarding & Logistics Technology)',
+    category: 'Startup & Business Engagements',
+    projectNature: 'Project-Based Business Analysis',
+    industry: 'Freight Forwarding / Logistics Technology',
+    duration: 'Project Engagement',
+    summary: 'Business research and requirements analysis deciphering the freight-forwarding domain, competitor benchmarking, target-company profiles, and BRD documentation for international logistics tech.',
+    overview: 'A business research and analysis engagement focused on understanding the freight-forwarding industry and the operational requirements of businesses working in international logistics.\n\nThe work involved industry research, competitor analysis, target-company research and business requirements documentation to support product and business understanding.',
+    businessContext: 'Freight forwarding involves coordination across shippers, carriers, customs-related processes, documentation, shipment tracking and logistics partners.\n\nSoftware solutions serving this industry need to understand the actual operational workflows and information requirements of freight-forwarding businesses.',
+    problemStatement: 'A logistics technology solution needs a clear understanding of its target market and the business processes it intends to support.\n\nWithout structured industry research and requirements analysis, product development risks overlooking important operational workflows and user needs.',
+    objectives: [
+      'Understand the freight-forwarding business environment.',
+      'Research relevant market participants and target companies.',
+      'Study competitor offerings and positioning.',
+      'Identify business processes and operational requirements.',
+      'Support business requirements documentation.',
+      'Translate research into structured business insights.'
+    ],
+    roleAndContribution: 'Contributed through independent project-based research and business analysis. The work focused on understanding the freight-forwarding domain, researching market participants and supporting the documentation of business and product requirements.',
+    researchAndAnalyticalApproach: 'The research approach covered freight-forwarding business models, industry participants and target companies, competitor offerings and positioning, operational processes and business requirements, and documentation of product-related needs.',
+    workPerformed: [
+      'Conducted freight-forwarding industry research.',
+      'Researched relevant companies within the target market.',
+      'Conducted competitor research.',
+      'Studied the business processes associated with freight-forwarding operations.',
+      'Contributed to Business Requirements Document (BRD) preparation.',
+      'Organised research findings into business and product-related requirements.'
+    ],
+    toolsAndMethodology: [
+      'Industry Research',
+      'Competitor Benchmarking',
+      'Target-Company Research',
+      'Business Process Analysis',
+      'Business Requirements Documentation (BRD)',
+      'Requirement Structuring'
+    ],
+    keyFindings: [
+      'Freight-forwarding technology needs to reflect the operational realities of logistics businesses rather than focus only on generic workflow automation.',
+      'Understanding target companies and their operating models helps clarify the potential customer segment for a logistics solution.',
+      'Competitor research provides context for evaluating product positioning and potential business requirements.'
+    ],
+    recommendations: [
+      'Align product requirements with actual freight-forwarding workflows.',
+      'Segment target companies based on business profile and operating needs.',
+      'Use competitor research to identify positioning opportunities.',
+      'Maintain clear documentation of functional and business requirements.'
+    ],
+    deliverables: [
+      'Freight-forwarding industry research',
+      'Competitor research',
+      'Target-company research',
+      'Business process understanding',
+      'BRD and business requirements documentation contributions'
+    ],
+    verifiedOutcomes: [
+      'The engagement provided project-based exposure to the logistics and freight-forwarding domain, with a focus on business research and requirements documentation.',
+      'Note: No software deployment, client revenue impact or operational transformation is claimed without supporting evidence.'
+    ],
+    learnings: [
+      'Domain understanding is essential in business analysis. A strong requirements document begins with understanding how an industry operates, who its stakeholders are and what problems its users need to solve.'
+    ],
+    relatedServiceIds: ['market-research-competitive-analysis', 'startup-idea-validation', 'business-operations-process-improvement']
+  },
+  {
+    id: 'ivy-and-prime',
+    slug: 'ivy-and-prime-international-events-operations',
+    title: 'Ivy & Prime: International Events & Business Networking Operations',
+    clientOrTopic: 'Ivy & Prime (International Events & Business Networking)',
+    category: 'Startup & Business Engagements',
+    projectNature: 'Short-Term Professional Work Experience',
+    industry: 'International Events / Business Networking',
+    duration: 'July – August 2026',
+    summary: 'Professional engagement gaining hands-on exposure to international event operations, cross-stakeholder communication, and documentation requirements in a fast-paced business environment.',
+    overview: 'A short-term professional engagement involving exposure to international event-related business activities and networking operations.\n\nThe experience provided an opportunity to work within an event-oriented business environment and understand the coordination and documentation requirements associated with business operations.',
+    businessContext: 'International events and business networking initiatives require coordination across stakeholders, communication, scheduling and operational activities.\n\nThe ability to organise information and maintain structured documentation supports smooth execution and stakeholder coordination.',
+    problemStatement: 'The engagement involved working within a developing operational environment where responsibilities, expectations and performance requirements needed to be understood and aligned.',
+    objectives: [
+      'Understand the organisation\'s business operations.',
+      'Gain exposure to international event-related activities.',
+      'Support business networking and coordination processes.',
+      'Understand operational documentation requirements.',
+      'Contribute to assigned business activities.'
+    ],
+    roleAndContribution: 'Joined Ivy & Prime in a short-term professional capacity in late July 2026. The engagement involved business operations and documentation-related exposure. The scope and ownership of specific event activities should be stated only where supported by actual work records.',
+    researchAndAnalyticalApproach: 'Focused on understanding the organisation\'s business activities, operational expectations and documentation requirements.',
+    workPerformed: [
+      'Joined the organisation around 28 July 2026.',
+      'Gained exposure to international event and business networking operations.',
+      'Participated in business-related coordination and documentation activities.',
+      'Worked through an early performance-evaluation and documentation process.',
+      'The engagement concluded in early August 2026.'
+    ],
+    toolsAndMethodology: [
+      'Business Coordination',
+      'Operational Documentation',
+      'Stakeholder Communication',
+      'Event-Related Process Understanding',
+      'Task and Performance Review'
+    ],
+    keyFindings: [
+      'Event-related business operations depend on clear coordination and communication across stakeholders.',
+      'Defined responsibilities and expectations are important when working in a developing business environment.',
+      'Documentation and performance expectations should be aligned with the actual scope of assigned responsibilities.'
+    ],
+    recommendations: [
+      'Define responsibilities and deliverables at the beginning of an engagement.',
+      'Maintain clear documentation of assigned activities.',
+      'Establish regular communication around priorities and performance expectations.',
+      'Align evaluation criteria with the agreed scope of work.'
+    ],
+    deliverables: [
+      'Business operations and documentation exposure records',
+      'Stakeholder coordination logs and event process understanding'
+    ],
+    verifiedOutcomes: [
+      'This was a short-term professional engagement that began in late July 2026 and concluded in early August 2026.',
+      'Note: It should be represented as short-term professional work experience rather than an independent multi-month consulting project.'
+    ],
+    learnings: [
+      'Working in an early-stage business environment requires clarity around role expectations, communication and documentation. Understanding the agreed scope of responsibility is essential to evaluating performance and professional contribution.'
+    ],
+    relatedServiceIds: ['business-operations-process-improvement', 'ongoing-founder-advisory']
   },
   {
     id: 'the-cinnamon-kitchen',
@@ -610,127 +1009,5 @@ export const CASE_STUDIES_DATA: CaseStudyItem[] = [
       'Packaging and shelf-life are not just operational details; they are fundamental strategic determinants of market reach.'
     ],
     relatedServiceIds: ['business-model-pricing-strategy', 'growth-scale-up-advisory', 'business-operations-process-improvement', 'ongoing-founder-advisory']
-  },
-  {
-    id: 'pu-copper',
-    slug: 'pu-copper-operational-process-improvement',
-    title: 'PU Copper: Manufacturing Operations, Inventory & Process Engineering',
-    clientOrTopic: 'PU Copper (Industrial & Consumer Copperware Manufacturing)',
-    category: 'Startup & Business Engagements',
-    projectNature: 'Independent Consulting Engagement',
-    industry: 'Industrial Metalware & Consumer Manufacturing',
-    duration: '4-Week Operations & Workflow Engagement',
-    summary: 'Operational diagnostic and workflow engineering engagement restructuring raw material procurement, job-work handoffs, quality inspection checkpoints, and dead stock reduction.',
-    overview: 'An operations and process improvement engagement for an established copperware manufacturing and wholesale business, standardizing shop-floor workflows, reducing work-in-progress (WIP) bottlenecks, and optimizing scrap recovery.',
-    businessContext: 'Surging raw copper commodity prices created immense financial pressure. Unsystematic shop-floor tracking and informal job-work subcontracting led to high material loss, delayed dispatch schedules, and inventory holding bloat.',
-    problemStatement: 'Lack of standard operating procedures, unaccounted copper metal loss during spinning and polishing, and unmonitored raw sheet inventory tied up working capital and caused delivery delays.',
-    objectives: [
-      'Map end-to-end manufacturing workflows from raw copper sheet intake to finished packaged goods.',
-      'Quantify and plug material scrap leakage across spinning, welding, and polishing stages.',
-      'Develop formal Standard Operating Procedures (SOPs) and job-card tracking systems.',
-      'Implement an inventory reorder point formula aligned with raw copper commodity price cycles.'
-    ],
-    roleAndContribution: 'Operations & Process Improvement Consultant. Conducted on-site process mapping, designed job-card workflows, established quality checkpoints, and authored operational manuals.',
-    researchAndAnalyticalApproach: 'Applied Lean manufacturing principles, cycle time measurement, and mass-balance material audits across production batches to trace physical metal yield.',
-    workPerformed: [
-      'Constructed current-state and future-state workflow process maps across 6 production stages.',
-      'Calculated material yield efficiencies, identifying an 8.4% unaccounted metal loss during subcontracted polishing.',
-      'Authored standardized SOPs for raw sheet quality inspection, job-work tracking, and finished goods packaging.',
-      'Created a daily job-card template enabling shop-floor supervisors to log output, scrap weight, and labor hours.',
-      'Formulated an inventory management model distinguishing fast-turnover SKUs from custom artisanal orders.'
-    ],
-    toolsAndMethodology: [
-      'Value Stream & Process Workflow Mapping',
-      'Mass-Balance Scrap Accounting Methodology',
-      'Standard Operating Procedure (SOP) Development',
-      'Inventory EOQ & Safety Stock Formulation'
-    ],
-    keyFindings: [
-      'Informal scrap handling resulted in unrecorded copper loss worth hundreds of thousands of rupees annually.',
-      'Batch sizes were determined arbitrarily by machine operators, creating massive WIP piles at the polishing station while finished assembly waited idle.',
-      '70% of customer order delivery delays were caused by stockouts of standard brass fittings rather than copper sheets.'
-    ],
-    recommendations: [
-      'Mandate strict weight-in and weight-out logging for every subcontracted polishing lot, holding job-workers accountable for scrap returns.',
-      'Implement visual kanban limits at the spinning and polishing stations to cap WIP inventory build-up.',
-      'Establish minimum safety stock levels for universal hardware fittings with automated reorder triggers.'
-    ],
-    deliverables: [
-      'End-to-End Manufacturing Process Map & Workflow Blueprint',
-      'Comprehensive Standard Operating Procedure (SOP) Manual',
-      'Daily Shop-Floor Job-Card & Scrap Reconciliation System',
-      'Raw Material Inventory & Safety Stock Planning Framework'
-    ],
-    verifiedOutcomes: [
-      'Standardized core operating procedures across all production stages.',
-      'Delivered immediate scrap reconciliation framework preventing unrecorded material leakage.',
-      'Reduced average order fulfillment turnaround time by streamlining station handoffs.',
-      'Note: Operational implementation engagement.'
-    ],
-    learnings: [
-      'Process improvement is only as good as shop-floor adoption; templates must be simple and practical for frontline workers to update reliably.',
-      'In metal manufacturing, raw material yield control is the primary driver of gross margin expansion.'
-    ],
-    relatedServiceIds: ['business-operations-process-improvement', 'business-model-pricing-strategy']
-  },
-  {
-    id: 'polkraft-analytics-pmp',
-    slug: 'polkraft-analytics-pmp-strategic-advisory',
-    title: 'Polkraft Analytics (PMP): Performance Management & Analytics Advisory',
-    clientOrTopic: 'Polkraft Analytics (Enterprise Performance & Data Solutions)',
-    category: 'Startup & Business Engagements',
-    projectNature: 'Business Advisory & Research',
-    industry: 'Enterprise Software & Analytics Services',
-    duration: 'Multi-Month Strategic Advisory Engagement',
-    summary: 'Strategic advisory on service packaging, enterprise positioning, analytical project scoping templates, and structured performance management frameworks for analytics consulting delivery.',
-    overview: 'A high-level business strategy and organizational advisory engagement supporting the structuring and refinement of enterprise performance management and analytical solution delivery.',
-    businessContext: 'Analytics service providers frequently struggle with scope creep, customized one-off consulting projects that resist repeatability, and misaligned client expectations regarding data readiness.',
-    problemStatement: 'Unclear service boundaries and bespoke analytical delivery models caused protracted project delivery cycles, unbilled analyst hours, and inconsistent client deliverables.',
-    objectives: [
-      'Package custom analytics services into repeatable, structured consulting solution modules.',
-      'Create standard project scoping and data readiness assessment frameworks.',
-      'Design client onboarding and milestone delivery cadence templates.',
-      'Advise leadership on positioning analytics solutions to senior enterprise decision-makers.'
-    ],
-    roleAndContribution: 'Strategic Business & Analytics Advisor. Partnered with leadership to codify service offerings, author scoping templates, and structure performance metrics.',
-    researchAndAnalyticalApproach: 'Analyzed historical project delivery timelines, client satisfaction feedback, and industry standard analytics delivery frameworks to identify recurring scope bottlenecks.',
-    workPerformed: [
-      'Audited past project engagements to identify high-margin repeatable delivery patterns.',
-      'Structured 4 modular service packages with defined deliverables, boundaries, and client prerequisites.',
-      'Created a comprehensive "Client Data Readiness Assessment" to evaluate source system maturity prior to commercial contract signing.',
-      'Formulated project management milestone trackers and executive review templates.'
-    ],
-    toolsAndMethodology: [
-      'Consulting Service Productization & Modular Packaging',
-      'Enterprise Data Readiness Diagnostic Framework',
-      'Project Milestone & Resource Allocation Modeling',
-      'Executive Stakeholder Communication Playbooks'
-    ],
-    keyFindings: [
-      'Over 60% of project delays stemmed from clients providing dirty or incomplete source data after contracts were signed.',
-      'Clients were willing to pay higher fees for fixed-scope, outcome-defined sprints than for open-ended time-and-materials billing.',
-      'Standardized dashboard templates reduced initial development hours by 35% without degrading perceived client customization.'
-    ],
-    recommendations: [
-      'Institute a mandatory paid or contractual "Phase 0 Data Readiness Audit" before committing to full-scale dashboard delivery.',
-      'Shift pricing from hourly rates to value-based milestone tiers tied to verified business decisions.',
-      'Maintain a reusable library of analytical code snippets and visualization components to accelerate delivery speed.'
-    ],
-    deliverables: [
-      'Productized Analytics Service Catalogue & Scope Boundaries',
-      'Client Data Readiness Audit Diagnostic Checklist',
-      'Standard Engagement Milestone & Delivery Templates',
-      'Executive Consulting Presentation & Proposal Framework'
-    ],
-    verifiedOutcomes: [
-      'Successfully structured repeatable analytics delivery packages, minimizing unbilled scope creep.',
-      'Enhanced delivery predictability through standardized client onboarding workflows.',
-      'Note: Strategic advisory and performance management engagement.'
-    ],
-    learnings: [
-      'Productizing consulting services builds institutional leverage; without standard scopes, consultancies remain trapped in custom one-off delivery.',
-      'Assessing client data readiness upfront is the single most effective way to guarantee project success and client satisfaction.'
-    ],
-    relatedServiceIds: ['business-analytics-dashboards', 'growth-scale-up-advisory', 'ongoing-founder-advisory']
   }
 ];

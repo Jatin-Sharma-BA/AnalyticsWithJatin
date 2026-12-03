@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ChevronDown, HelpCircle, ArrowRight, MessageSquare, ShieldCheck, Clock, FileCheck2 } from 'lucide-react';
 import { PageRoute } from '../types';
+import { AppLink } from './AppLink';
 
 interface FAQItem {
   id: string;
@@ -196,13 +197,14 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ onNavigate }) => {
             We are glad to discuss your project requirements, data availability, and expected timelines directly.
           </p>
           <div className="pt-1 flex flex-wrap items-center justify-center gap-3">
-            <button
-              onClick={() => onNavigate('contact')}
+            <AppLink
+              page="contact"
+              onNavigate={onNavigate}
               className="px-5 py-2.5 bg-[#1B8A89] hover:bg-[#167271] text-white text-xs font-semibold uppercase tracking-wider rounded transition-colors shadow-xs cursor-pointer flex items-center gap-1.5"
             >
               <span>Schedule a Scoping Call</span>
               <ArrowRight className="w-3.5 h-3.5" />
-            </button>
+            </AppLink>
             <a
               href="mailto:analytics.jatin@gmail.com"
               className="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold rounded transition-colors"

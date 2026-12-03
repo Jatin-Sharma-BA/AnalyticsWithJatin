@@ -3,6 +3,7 @@ import { PageRoute } from '../types';
 import { SERVICES_DATA } from '../data/servicesData';
 import { CASE_STUDIES_DATA } from '../data/caseStudiesData';
 import { Breadcrumb } from '../components/Breadcrumb';
+import { AppLink } from '../components/AppLink';
 import {
   TrendingUp,
   BarChart3,
@@ -22,11 +23,11 @@ interface ForGrowingBusinessesPageProps {
 
 export const ForGrowingBusinessesPage: React.FC<ForGrowingBusinessesPageProps> = ({ onNavigate }) => {
   const businessServices = SERVICES_DATA.filter((s) =>
-    ['service-06', 'service-07', 'service-08', 'service-09', 'service-10'].includes(s.id)
+    ['service-06', 'service-07', 'service-08', 'service-09', 'service-10', 'service-12'].includes(s.id)
   );
 
   const businessCaseStudies = CASE_STUDIES_DATA.filter((cs) =>
-    ['hospital-performance-analytics', 'pu-copper', 'regional-sales-performance', 'polkraft-analytics-pmp'].includes(cs.id)
+    ['pvc-electrical-wire', 'hospital-performance-analytics', 'regional-sales-performance', 'polkraft-analytics-pmp'].includes(cs.id)
   );
 
   return (
@@ -54,12 +55,13 @@ export const ForGrowingBusinessesPage: React.FC<ForGrowingBusinessesPageProps> =
               From performance analytics and unified executive dashboards to operational process engineering and strategic scale-up advisory. We help business owners and management teams break through growth plateaus with data-backed decisions.
             </p>
             <div className="pt-4 flex flex-wrap items-center gap-4">
-              <button
-                onClick={() => onNavigate('contact')}
-                className="px-6 py-3 bg-[#1B8A89] hover:bg-[#167271] text-white text-xs sm:text-sm font-semibold uppercase tracking-wider rounded transition-all shadow-md cursor-pointer"
+              <AppLink
+                page="contact"
+                onNavigate={onNavigate}
+                className="inline-block px-6 py-3 bg-[#1B8A89] hover:bg-[#167271] text-white text-xs sm:text-sm font-semibold uppercase tracking-wider rounded transition-all shadow-md cursor-pointer"
               >
                 Schedule an Operational Consultation
-              </button>
+              </AppLink>
             </div>
           </div>
         </div>
@@ -210,13 +212,15 @@ export const ForGrowingBusinessesPage: React.FC<ForGrowingBusinessesPageProps> =
                   </p>
                 </div>
                 <div className="pt-5 mt-4 border-t border-[#E3E8EF]">
-                  <button
-                    onClick={() => onNavigate('service-detail', srv.slug)}
+                  <AppLink
+                    page="service-detail"
+                    slug={srv.slug}
+                    onNavigate={onNavigate}
                     className="text-xs font-semibold text-[#14243A] hover:text-[#1B8A89] flex items-center justify-between w-full cursor-pointer"
                   >
                     <span>{srv.ctaText}</span>
                     <ArrowRight className="w-3.5 h-3.5 text-[#1B8A89]" />
-                  </button>
+                  </AppLink>
                 </div>
               </div>
             ))}
@@ -254,13 +258,15 @@ export const ForGrowingBusinessesPage: React.FC<ForGrowingBusinessesPageProps> =
                 </div>
 
                 <div className="pt-6 mt-6 border-t border-[#E3E8EF]">
-                  <button
-                    onClick={() => onNavigate('case-study-detail', cs.slug)}
+                  <AppLink
+                    page="case-study-detail"
+                    slug={cs.slug}
+                    onNavigate={onNavigate}
                     className="text-xs font-semibold text-[#14243A] hover:text-[#1B8A89] flex items-center gap-1.5 cursor-pointer"
                   >
                     <span>Read Full 13-Point Study</span>
                     <ArrowRight className="w-3.5 h-3.5 text-[#1B8A89]" />
-                  </button>
+                  </AppLink>
                 </div>
               </div>
             ))}
@@ -281,12 +287,13 @@ export const ForGrowingBusinessesPage: React.FC<ForGrowingBusinessesPageProps> =
             Schedule an introductory consultation to discuss your reporting architecture, operational workflows, or expansion plans.
           </p>
           <div className="pt-2">
-            <button
-              onClick={() => onNavigate('contact')}
-              className="px-8 py-3.5 bg-[#1B8A89] hover:bg-[#167271] text-white text-xs sm:text-sm font-semibold uppercase tracking-wider rounded transition-all shadow-md cursor-pointer"
+            <AppLink
+              page="contact"
+              onNavigate={onNavigate}
+              className="inline-block px-8 py-3.5 bg-[#1B8A89] hover:bg-[#167271] text-white text-xs sm:text-sm font-semibold uppercase tracking-wider rounded transition-all shadow-md cursor-pointer"
             >
               Book an Operational Consultation
-            </button>
+            </AppLink>
           </div>
         </div>
       </section>

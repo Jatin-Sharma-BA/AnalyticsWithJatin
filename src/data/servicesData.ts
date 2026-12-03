@@ -371,7 +371,7 @@ export const SERVICES_DATA: ServiceItem[] = [
       { step: '03', title: 'Future-State Redesign', description: 'Eliminate redundant steps, draft clear SOPs, and define ownership matrices.' },
       { step: '04', title: 'Implementation & Review', description: 'Roll out simplified operating procedures and track throughput gains.' }
     ],
-    relatedCaseStudyIds: ['pu-copper', 'hospital-performance-analytics'],
+    relatedCaseStudyIds: ['pvc-electrical-wire', 'hospital-performance-analytics'],
     ctaText: 'Improve Your Business Operations →',
     idealFor: 'Growing companies experiencing growing pains, high error rates, or scaling friction across operations.'
   },
@@ -467,5 +467,95 @@ export const SERVICES_DATA: ServiceItem[] = [
     relatedCaseStudyIds: ['the-kollektor', 'the-cinnamon-kitchen', 'polkraft-analytics-pmp'],
     ctaText: 'Discuss Founder Advisory →',
     idealFor: 'Solo founders, co-founding teams, and SMB owners seeking an experienced, analytical strategic partner without full-time executive overhead.'
+  },
+  {
+    id: 'service-11',
+    slug: 'financial-feasibility-financial-modelling',
+    number: '11',
+    title: 'Financial Feasibility & Financial Modelling',
+    shortTitle: 'Financial Feasibility & Modelling',
+    category: 'Strategy & Planning',
+    tagline: 'Evaluate the financial viability of a business through structured financial projections, cost analysis, revenue assumptions and scenario-based modelling.',
+    positioning: 'Evaluate the financial viability of a business through structured financial projections, cost analysis, revenue assumptions and scenario-based modelling. Help founders understand investment requirements, profitability and financial sustainability.',
+    clientChallenges: [
+      'Unclear or unvalidated financial projections risking early capital depletion.',
+      'Uncertainty regarding true capital requirements, runway and cash break-even milestones.',
+      'Difficulty modeling sensitivity to variable cost surges, supply delays, or pricing shifts.',
+      'Lack of an investor-grade, bank-compliant financial model for commercial discussions.',
+      'Need for structured scenario planning (conservative, baseline, and aggressive).'
+    ],
+    whatWeProvide: 'Structured, mathematically sound financial feasibility and projection models built specifically for business founders and management. We combine granular cost-driver mapping, unit-level profitability analysis, cash runway modeling, and dynamic sensitivity scenarios to validate commercial viability before capital is deployed.',
+    scopeOfWork: [
+      'Unit economics and product/service level contribution margin breakdown',
+      'Fixed versus variable operational cost profiling and overhead allocation',
+      'Revenue driver decomposition (pricing, volume, conversion, and repeat customer assumptions)',
+      'Working capital, receivable cycles, and cash flow timing dynamics',
+      'Break-even point determination across operational volume thresholds',
+      'Multi-scenario simulation (base case, conservative stress-test, and aggressive growth)',
+      'Capital expenditure (CapEx) and operational runway requirement calculation',
+      'Executive financial feasibility report with strategic sensitivity matrix'
+    ],
+    deliverables: [
+      'Financial Feasibility & Viability Report',
+      'Revenue, Cost & Profitability Projection Model',
+      'Break-Even, Cash Flow & Scenario Analysis',
+      'Unit Economics & Contribution Margin Breakdown',
+      'CapEx, Working Capital & Runway Assessment',
+      'Executive Sensitivity & Scenario Analysis Matrix'
+    ],
+    typicalProcess: [
+      { step: '01', title: 'Assumption & Cost Audit', description: 'Catalog all revenue drivers, operational overheads, pricing tiers, and historical benchmarks.' },
+      { step: '02', title: 'Model Architecture', description: 'Build dynamic 3-to-5 year financial projection models linking P&L, balance items, and cash flow.' },
+      { step: '03', title: 'Stress & Scenario Testing', description: 'Run sensitivity analysis testing downside shocks to demand, raw material costs, or collection delays.' },
+      { step: '04', title: 'Viability Synthesis', description: 'Synthesize findings into an executive report highlighting break-even points and capital needs.' }
+    ],
+    relatedCaseStudyIds: ['the-cinnamon-kitchen', 'pu-copper', 'the-kollektor'],
+    ctaText: 'Evaluate Your Business Financials →',
+    idealFor: 'Early-stage founders validating financial viability, entrepreneurs preparing for fundraising, and expanding businesses testing new commercial initiatives.'
+  },
+  {
+    id: 'service-12',
+    slug: 'sales-strategy-revenue-optimisation',
+    number: '12',
+    title: 'Sales Strategy & Revenue Optimisation',
+    shortTitle: 'Sales Strategy & Revenue Optimisation',
+    category: 'Growth & Revenue',
+    tagline: 'Develop structured sales strategies, improve customer conversion processes and identify opportunities to strengthen revenue generation through sales funnel analysis.',
+    positioning: 'Develop structured sales strategies, improve customer conversion processes and identify opportunities to strengthen revenue generation through sales funnel analysis, customer acquisition planning and performance evaluation.',
+    clientChallenges: [
+      'High inbound lead volume but low conversion rates across the sales pipeline.',
+      'Unpredictable revenue cycles and lack of pipeline visibility or stage criteria.',
+      'Escalating customer acquisition costs (CAC) eroding gross profit margins.',
+      'Absence of standardized customer qualification criteria and sales outreach workflows.',
+      'Untapped expansion revenue from existing customer upsells, cross-sells, and renewals.'
+    ],
+    whatWeProvide: 'Comprehensive sales strategy engineering and revenue funnel optimization. We diagnose friction points across your buyer journey, establish objective lead qualification frameworks, realign pricing packaging to value propositions, and implement revenue performance tracking to build a predictable, repeatable sales engine.',
+    scopeOfWork: [
+      'End-to-end sales funnel diagnostics and stage conversion bottleneck audit',
+      'Customer acquisition cost (CAC) versus Customer Lifetime Value (LTV) alignment',
+      'Ideal Customer Profile (ICP) and lead qualification scoring framework',
+      'Outbound and inbound sales cadence, scripting, and objection-handling architecture',
+      'Pipeline velocity, win-loss deal post-mortem, and cycle time analysis',
+      'Pricing tier packaging and value proposition alignment to sales conversations',
+      'Account expansion, cross-sell, and retention playbook for recurring revenue',
+      'Sales performance KPI dashboard specifications and revenue tracking framework'
+    ],
+    deliverables: [
+      'Sales Strategy & Revenue Growth Plan',
+      'Sales Funnel & Conversion Analysis',
+      'Customer Acquisition & Revenue Performance Framework',
+      'Lead Qualification (ICP & Scoring) Matrix',
+      'Pipeline Velocity & Conversion Optimization Playbook',
+      'Sales KPI & Performance Scorecard'
+    ],
+    typicalProcess: [
+      { step: '01', title: 'Funnel & Pipeline Audit', description: 'Analyze historical deal data, stage conversion rates, average deal size, and drop-off points.' },
+      { step: '02', title: 'Bottleneck Identification', description: 'Diagnose friction points across qualification, proposal presentation, and closing phases.' },
+      { step: '03', title: 'Strategy & Framework Design', description: 'Formulate revised customer qualification criteria, pricing presentation, and sales workflows.' },
+      { step: '04', title: 'KPI & Growth Enablement', description: 'Deploy tracking scorecards, milestone cadence, and performance review mechanisms.' }
+    ],
+    relatedCaseStudyIds: ['regional-sales-performance', 'the-cinnamon-kitchen', 'polkraft-analytics-pmp'],
+    ctaText: 'Strengthen Your Sales Strategy →',
+    idealFor: 'B2B and B2C businesses with stalled sales conversions, high acquisition costs, or founders seeking predictable, scalable revenue processes.'
   }
 ];

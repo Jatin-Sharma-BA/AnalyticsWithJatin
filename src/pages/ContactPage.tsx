@@ -19,7 +19,7 @@ import {
 // WEB3FORMS ACCESS KEY CONFIGURATION (Recipient: analytics.jatin@gmail.com)
 // ============================================================================
 const WEB3FORMS_ACCESS_KEY =
-  import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || 'b8948844-b962-4d85-9d7f-4c60c34ccd3a';
+  import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || 'a5956115-c87c-4639-a509-2ab19fe6f62b';
 
 interface ContactPageProps {
   initialSubject?: string;
@@ -726,7 +726,7 @@ ${target.businessChallenge}`;
                     rows={4}
                     value={formData.businessChallenge}
                     onChange={(e) => setFormData({ ...formData, businessChallenge: e.target.value })}
-                    placeholder="Describe your current business objective, bottlenecks, or analytics requirements (min. 20 characters)..."
+                    placeholder="Briefly describe your current situation, objectives, or analytics/strategy requirement (at least 20 characters)..."
                     className="w-full px-3.5 py-2.5 rounded border border-[#CBD5E1] focus:outline-none focus:border-[#1B8A89]"
                   />
                   {errors.businessChallenge && (
@@ -735,26 +735,28 @@ ${target.businessChallenge}`;
                 </div>
 
                 <div className="text-xs">
-                  <label className="flex items-start gap-2.5 cursor-pointer">
+                  <label className="flex items-start gap-2.5 cursor-pointer text-slate-700">
                     <input
                       type="checkbox"
                       checked={formData.consent}
                       onChange={(e) => setFormData({ ...formData, consent: e.target.checked })}
-                      className="mt-0.5 rounded border-[#CBD5E1]"
+                      className="mt-0.5 rounded border-[#CBD5E1] text-[#1B8A89] focus:ring-[#1B8A89]"
                     />
-                    <span className="text-slate-600 leading-relaxed">
-                      I consent to sharing these details so Analytics with Jatin can review and respond to my consultation request. *
+                    <span>
+                      I agree to share these details for consultation scheduling and acknowledge that inquiries are sent to analytics.jatin@gmail.com. *
                     </span>
                   </label>
-                  {errors.consent && <p className="text-rose-600 text-[11px] mt-1">{errors.consent}</p>}
+                  {errors.consent && (
+                    <p className="text-rose-600 text-[11px] mt-1">{errors.consent}</p>
+                  )}
                 </div>
 
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full sm:w-auto px-6 py-3 bg-[#14243A] hover:bg-[#1E3554] disabled:opacity-60 text-white text-xs font-bold uppercase tracking-wider rounded transition-colors cursor-pointer"
+                  className="w-full py-3 px-6 bg-[#14243A] hover:bg-[#1E3554] disabled:opacity-60 text-white text-xs font-bold uppercase tracking-wider rounded transition-colors cursor-pointer"
                 >
-                  {isSubmitting ? 'Submitting...' : 'Submit Consultation Request'}
+                  {isSubmitting ? 'Sending Inquiry...' : 'Submit Consultation Request'}
                 </button>
               </form>
             )}
@@ -763,4 +765,4 @@ ${target.businessChallenge}`;
       </div>
     </div>
   );
-}
+};
